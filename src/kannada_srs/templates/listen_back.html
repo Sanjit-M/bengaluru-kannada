@@ -1,0 +1,32 @@
+<div class="bk-wrap">
+  <div class="bk-badge-row">
+    <span class="bk-badge">Listen</span>
+    <span class="bk-badge bk-badge-alt">{{Situation}}</span>
+    <span class="bk-badge">{{Register}}</span>
+  </div>
+  <div class="bk-audio">{{Audio}}</div>
+  <div class="bk-phonetic">{{SpokenPhonetic}}</div>
+  <div class="bk-english">{{EnglishMeaning}}</div>
+  <div class="bk-gloss">Literal: {{LiteralGloss}}</div>
+
+  <hr class="bk-divider">
+
+  <div class="bk-box">
+    <div class="bk-label">Telugu / Hindi bridge ({{TeluguRelation}})</div>
+    <div><strong>Telugu:</strong> {{TeluguPhonetic}}</div>
+    {{#HindiHint}}<div><strong>Hindi:</strong> {{HindiHint}}</div>{{/HindiHint}}
+    <div>{{WhyItWorks}}</div>
+  </div>
+
+  {{#UsageNote}}
+  <div class="bk-box">
+    <div class="bk-label">Bengaluru street note</div>
+    <div>{{UsageNote}}</div>
+  </div>
+  {{/UsageNote}}
+
+  <details class="bk-script-details">
+    <summary>Colloquial Kannada script (secondary)</summary>
+    <div class="bk-script-text">{{SpokenKannada}}</div>
+  </details>
+</div>

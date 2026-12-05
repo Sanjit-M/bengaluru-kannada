@@ -1,0 +1,204 @@
+.card {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  text-align: center;
+  color: #1f2937;
+  background-color: #f8fafc;
+  padding: 20px 14px;
+}
+
+.nightMode .card,
+.night_mode .card {
+  color: #e5e7eb;
+  background-color: #111827;
+}
+
+.bk-wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 22px 20px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.nightMode .bk-wrap,
+.night_mode .bk-wrap {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.bk-badge-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.bk-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.bk-badge-alt {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.nightMode .bk-badge,
+.night_mode .bk-badge {
+  background: #0c4a6e;
+  color: #bae6fd;
+}
+
+.nightMode .bk-badge-alt,
+.night_mode .bk-badge-alt {
+  background: #78350f;
+  color: #fde68a;
+}
+
+.bk-prompt {
+  font-size: 21px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+.bk-phonetic {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 10px 0 6px;
+}
+
+.nightMode .bk-phonetic,
+.night_mode .bk-phonetic {
+  color: #f9fafb;
+}
+
+.bk-english {
+  font-size: 19px;
+  font-weight: 600;
+  color: #047857;
+  margin: 6px 0;
+}
+
+.nightMode .bk-english,
+.night_mode .bk-english {
+  color: #6ee7b7;
+}
+
+.bk-gloss {
+  font-size: 14px;
+  color: #475569;
+  margin-bottom: 14px;
+}
+
+.nightMode .bk-gloss,
+.night_mode .bk-gloss {
+  color: #9ca3af;
+}
+
+.bk-instruction {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 14px;
+}
+
+.nightMode .bk-instruction,
+.night_mode .bk-instruction {
+  color: #9ca3af;
+}
+
+.bk-divider {
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+  margin: 16px 0;
+}
+
+.nightMode .bk-divider,
+.night_mode .bk-divider {
+  border-top-color: #374151;
+}
+
+.bk-box {
+  text-align: left;
+  background: #f8fafc;
+  border-left: 3px solid #0284c7;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.nightMode .bk-box,
+.night_mode .bk-box {
+  background: #111827;
+  border-left-color: #38bdf8;
+}
+
+.bk-box-trap {
+  border-left-color: #d97706;
+}
+
+.bk-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+  margin-bottom: 3px;
+}
+
+.nightMode .bk-label,
+.night_mode .bk-label {
+  color: #9ca3af;
+}
+
+.bk-script-details {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.bk-script-text {
+  font-size: 17px;
+  margin-top: 4px;
+  color: #334155;
+}
+
+.nightMode .bk-script-text,
+.night_mode .bk-script-text {
+  color: #cbd5e1;
+}
+
+.bk-audio {
+  margin: 12px 0;
+}
+
+.bk-cloze-blank {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 14px 0;
+}
+
+.bk-trap-word {
+  font-size: 16px;
+  color: #b45309;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.nightMode .bk-trap-word,
+.night_mode .bk-trap-word {
+  color: #fbbf24;
+}

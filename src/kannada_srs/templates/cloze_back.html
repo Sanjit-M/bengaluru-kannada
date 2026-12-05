@@ -1,0 +1,29 @@
+<div class="bk-wrap">
+  <div class="bk-badge-row">
+    <span class="bk-badge">Pattern Cloze</span>
+    <span class="bk-badge bk-badge-alt">{{GrammarPattern}}</span>
+  </div>
+  <div class="bk-audio">{{Audio}}</div>
+  <div class="bk-phonetic">{{FullSpokenPhonetic}}</div>
+  <div class="bk-english">Target: {{TargetPhonetic}}</div>
+  <div class="bk-gloss">{{EnglishMeaning}}</div>
+
+  <hr class="bk-divider">
+
+  <div class="bk-box bk-box-trap">
+    <div class="bk-label">Pattern contrast</div>
+    <div>{{ContrastHint}}</div>
+  </div>
+
+  <div class="bk-box">
+    <div class="bk-label">Telugu / Hindi bridge ({{TeluguRelation}})</div>
+    <div><strong>Telugu:</strong> {{TeluguPhonetic}}</div>
+    {{#HindiHint}}<div><strong>Hindi:</strong> {{HindiHint}}</div>{{/HindiHint}}
+    <div>{{WhyItWorks}}</div>
+  </div>
+
+  <details class="bk-script-details">
+    <summary>Colloquial Kannada script (secondary)</summary>
+    <div class="bk-script-text">{{FullSpokenKannada}}</div>
+  </details>
+</div>
