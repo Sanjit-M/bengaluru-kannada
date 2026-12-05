@@ -1,0 +1,701 @@
+{
+  "$defs": {
+    "ClozeItem": {
+      "additionalProperties": false,
+      "description": "Single-slot spoken pattern cloze testing productive morphology or case markers.",
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 3,
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "week": {
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Week",
+          "type": "integer"
+        },
+        "day": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Day",
+          "type": "integer"
+        },
+        "topic": {
+          "minLength": 2,
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Topic",
+          "type": "string"
+        },
+        "grammar_pattern": {
+          "minLength": 3,
+          "title": "Grammar Pattern",
+          "type": "string"
+        },
+        "prompt_context": {
+          "minLength": 5,
+          "title": "Prompt Context",
+          "type": "string"
+        },
+        "sentence_with_blank": {
+          "minLength": 3,
+          "title": "Sentence With Blank",
+          "type": "string"
+        },
+        "target_phonetic": {
+          "minLength": 1,
+          "title": "Target Phonetic",
+          "type": "string"
+        },
+        "full_spoken_phonetic": {
+          "minLength": 3,
+          "title": "Full Spoken Phonetic",
+          "type": "string"
+        },
+        "full_spoken_kannada": {
+          "minLength": 2,
+          "title": "Full Spoken Kannada",
+          "type": "string"
+        },
+        "english_meaning": {
+          "minLength": 2,
+          "title": "English Meaning",
+          "type": "string"
+        },
+        "transfer": {
+          "$ref": "#/$defs/TransferNote"
+        },
+        "contrast_hint": {
+          "minLength": 3,
+          "title": "Contrast Hint",
+          "type": "string"
+        },
+        "audio_voice": {
+          "default": "female",
+          "enum": [
+            "male",
+            "female"
+          ],
+          "title": "Audio Voice",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "week",
+        "day",
+        "topic",
+        "grammar_pattern",
+        "prompt_context",
+        "sentence_with_blank",
+        "target_phonetic",
+        "full_spoken_phonetic",
+        "full_spoken_kannada",
+        "english_meaning",
+        "transfer",
+        "contrast_hint"
+      ],
+      "title": "ClozeItem",
+      "type": "object"
+    },
+    "ContrastItem": {
+      "additionalProperties": false,
+      "description": "Explicit contrast item targeting Telugu false friends, literary traps, or sound pairs.",
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 3,
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "week": {
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Week",
+          "type": "integer"
+        },
+        "day": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Day",
+          "type": "integer"
+        },
+        "topic": {
+          "minLength": 2,
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Topic",
+          "type": "string"
+        },
+        "contrast_type": {
+          "enum": [
+            "telugu_false_friend",
+            "literary_vs_bengaluru",
+            "minimal_pair_sound",
+            "register_pair"
+          ],
+          "title": "Contrast Type",
+          "type": "string"
+        },
+        "prompt": {
+          "minLength": 5,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "trap_or_source": {
+          "minLength": 2,
+          "title": "Trap Or Source",
+          "type": "string"
+        },
+        "target_phonetic": {
+          "minLength": 1,
+          "title": "Target Phonetic",
+          "type": "string"
+        },
+        "target_kannada": {
+          "minLength": 1,
+          "title": "Target Kannada",
+          "type": "string"
+        },
+        "example_spoken_phonetic": {
+          "minLength": 2,
+          "title": "Example Spoken Phonetic",
+          "type": "string"
+        },
+        "example_spoken_kannada": {
+          "minLength": 1,
+          "title": "Example Spoken Kannada",
+          "type": "string"
+        },
+        "example_english": {
+          "minLength": 2,
+          "title": "Example English",
+          "type": "string"
+        },
+        "explanation": {
+          "minLength": 5,
+          "title": "Explanation",
+          "type": "string"
+        },
+        "audio_voice": {
+          "default": "male",
+          "enum": [
+            "male",
+            "female"
+          ],
+          "title": "Audio Voice",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "week",
+        "day",
+        "topic",
+        "contrast_type",
+        "prompt",
+        "trap_or_source",
+        "target_phonetic",
+        "target_kannada",
+        "example_spoken_phonetic",
+        "example_spoken_kannada",
+        "example_english",
+        "explanation"
+      ],
+      "title": "ContrastItem",
+      "type": "object"
+    },
+    "LocalReply": {
+      "additionalProperties": false,
+      "description": "Fast colloquial reply a local speaker is likely to give back.",
+      "properties": {
+        "spoken_phonetic": {
+          "minLength": 2,
+          "title": "Spoken Phonetic",
+          "type": "string"
+        },
+        "meaning": {
+          "minLength": 2,
+          "title": "Meaning",
+          "type": "string"
+        },
+        "your_response_phonetic": {
+          "minLength": 2,
+          "title": "Your Response Phonetic",
+          "type": "string"
+        },
+        "your_response_english": {
+          "minLength": 2,
+          "title": "Your Response English",
+          "type": "string"
+        }
+      },
+      "required": [
+        "spoken_phonetic",
+        "meaning",
+        "your_response_phonetic",
+        "your_response_english"
+      ],
+      "title": "LocalReply",
+      "type": "object"
+    },
+    "OpeningLine": {
+      "additionalProperties": false,
+      "description": "Recommended opener for a street micro-mission.",
+      "properties": {
+        "spoken_phonetic": {
+          "minLength": 2,
+          "title": "Spoken Phonetic",
+          "type": "string"
+        },
+        "english": {
+          "minLength": 2,
+          "title": "English",
+          "type": "string"
+        }
+      },
+      "required": [
+        "spoken_phonetic",
+        "english"
+      ],
+      "title": "OpeningLine",
+      "type": "object"
+    },
+    "PartnerDrill": {
+      "additionalProperties": false,
+      "description": "Structured 10-minute speaking or fluency drill with a Kannada-speaking partner.",
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 3,
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "week": {
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Week",
+          "type": "integer"
+        },
+        "title": {
+          "minLength": 3,
+          "title": "Title",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "info_gap_roleplay",
+            "fluency_60_45_30",
+            "recast_qa"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "duration_min": {
+          "maximum": 20,
+          "minimum": 3,
+          "title": "Duration Min",
+          "type": "integer"
+        },
+        "learner_brief": {
+          "minLength": 10,
+          "title": "Learner Brief",
+          "type": "string"
+        },
+        "partner_brief": {
+          "minLength": 10,
+          "title": "Partner Brief",
+          "type": "string"
+        },
+        "recast_rules": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Recast Rules",
+          "type": "array"
+        },
+        "target_phrases": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Target Phrases",
+          "type": "array"
+        },
+        "debrief_questions": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Debrief Questions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "week",
+        "title",
+        "format",
+        "duration_min",
+        "learner_brief",
+        "partner_brief",
+        "recast_rules",
+        "target_phrases",
+        "debrief_questions"
+      ],
+      "title": "PartnerDrill",
+      "type": "object"
+    },
+    "PhraseItem": {
+      "additionalProperties": false,
+      "description": "Atomic spoken Bengaluru Kannada phrase generating listen and/or produce cards.",
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 3,
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "week": {
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Week",
+          "type": "integer"
+        },
+        "day": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Day",
+          "type": "integer"
+        },
+        "topic": {
+          "minLength": 2,
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Topic",
+          "type": "string"
+        },
+        "situation": {
+          "maxLength": 80,
+          "minLength": 3,
+          "title": "Situation",
+          "type": "string"
+        },
+        "spoken_phonetic": {
+          "minLength": 2,
+          "title": "Spoken Phonetic",
+          "type": "string"
+        },
+        "spoken_kannada": {
+          "minLength": 1,
+          "title": "Spoken Kannada",
+          "type": "string"
+        },
+        "english_meaning": {
+          "minLength": 2,
+          "title": "English Meaning",
+          "type": "string"
+        },
+        "literal_gloss": {
+          "minLength": 2,
+          "title": "Literal Gloss",
+          "type": "string"
+        },
+        "production_prompt": {
+          "minLength": 5,
+          "title": "Production Prompt",
+          "type": "string"
+        },
+        "production_cue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Production Cue"
+        },
+        "register": {
+          "default": "polite_casual",
+          "enum": [
+            "polite_casual",
+            "neutral_polite",
+            "street_casual"
+          ],
+          "title": "Register",
+          "type": "string"
+        },
+        "audio_voice": {
+          "default": "male",
+          "enum": [
+            "male",
+            "female"
+          ],
+          "title": "Audio Voice",
+          "type": "string"
+        },
+        "transfer": {
+          "$ref": "#/$defs/TransferNote"
+        },
+        "usage_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Usage Note"
+        },
+        "cards": {
+          "items": {
+            "enum": [
+              "listen",
+              "produce"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Cards",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "week",
+        "day",
+        "topic",
+        "situation",
+        "spoken_phonetic",
+        "spoken_kannada",
+        "english_meaning",
+        "literal_gloss",
+        "production_prompt",
+        "transfer"
+      ],
+      "title": "PhraseItem",
+      "type": "object"
+    },
+    "StreetMission": {
+      "additionalProperties": false,
+      "description": "Task-Based Language Teaching (TBLT) micro-mission in real Bengaluru settings.",
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 3,
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "week": {
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Week",
+          "type": "integer"
+        },
+        "title": {
+          "minLength": 3,
+          "title": "Title",
+          "type": "string"
+        },
+        "setting": {
+          "minLength": 3,
+          "title": "Setting",
+          "type": "string"
+        },
+        "duration_sec": {
+          "maximum": 300,
+          "minimum": 15,
+          "title": "Duration Sec",
+          "type": "integer"
+        },
+        "goal": {
+          "minLength": 5,
+          "title": "Goal",
+          "type": "string"
+        },
+        "opening_lines": {
+          "items": {
+            "$ref": "#/$defs/OpeningLine"
+          },
+          "minItems": 1,
+          "title": "Opening Lines",
+          "type": "array"
+        },
+        "likely_local_replies": {
+          "items": {
+            "$ref": "#/$defs/LocalReply"
+          },
+          "minItems": 2,
+          "title": "Likely Local Replies",
+          "type": "array"
+        },
+        "recovery_phrase": {
+          "minLength": 5,
+          "title": "Recovery Phrase",
+          "type": "string"
+        },
+        "noticing_prompt": {
+          "minLength": 5,
+          "title": "Noticing Prompt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "week",
+        "title",
+        "setting",
+        "duration_sec",
+        "goal",
+        "opening_lines",
+        "likely_local_replies",
+        "recovery_phrase",
+        "noticing_prompt"
+      ],
+      "title": "StreetMission",
+      "type": "object"
+    },
+    "TransferNote": {
+      "additionalProperties": false,
+      "description": "Cross-linguistic bridge from spoken Telugu and Hindi to spoken Kannada.",
+      "properties": {
+        "telugu_phonetic": {
+          "description": "Spoken Telugu comparison in phonetic romanization (never Telugu script).",
+          "minLength": 1,
+          "title": "Telugu Phonetic",
+          "type": "string"
+        },
+        "telugu_relation": {
+          "enum": [
+            "cognate",
+            "structural_parallel",
+            "false_friend",
+            "distinct"
+          ],
+          "title": "Telugu Relation",
+          "type": "string"
+        },
+        "hindi_hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional Hindi structural or lexical parallel.",
+          "title": "Hindi Hint"
+        },
+        "why_it_works": {
+          "description": "Concrete explanation of the shared pattern or trap.",
+          "minLength": 5,
+          "title": "Why It Works",
+          "type": "string"
+        }
+      },
+      "required": [
+        "telugu_phonetic",
+        "telugu_relation",
+        "why_it_works"
+      ],
+      "title": "TransferNote",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Complete weekly curriculum unit combining SRS items and speaking tasks.",
+  "properties": {
+    "week": {
+      "maximum": 6,
+      "minimum": 1,
+      "title": "Week",
+      "type": "integer"
+    },
+    "title": {
+      "minLength": 3,
+      "title": "Title",
+      "type": "string"
+    },
+    "theme": {
+      "minLength": 5,
+      "title": "Theme",
+      "type": "string"
+    },
+    "daily_new_cap": {
+      "default": 8,
+      "maximum": 12,
+      "minimum": 4,
+      "title": "Daily New Cap",
+      "type": "integer"
+    },
+    "learning_objectives": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 2,
+      "title": "Learning Objectives",
+      "type": "array"
+    },
+    "phrases": {
+      "items": {
+        "$ref": "#/$defs/PhraseItem"
+      },
+      "minItems": 1,
+      "title": "Phrases",
+      "type": "array"
+    },
+    "clozes": {
+      "items": {
+        "$ref": "#/$defs/ClozeItem"
+      },
+      "title": "Clozes",
+      "type": "array"
+    },
+    "contrasts": {
+      "items": {
+        "$ref": "#/$defs/ContrastItem"
+      },
+      "title": "Contrasts",
+      "type": "array"
+    },
+    "street_missions": {
+      "items": {
+        "$ref": "#/$defs/StreetMission"
+      },
+      "minItems": 2,
+      "title": "Street Missions",
+      "type": "array"
+    },
+    "partner_drills": {
+      "items": {
+        "$ref": "#/$defs/PartnerDrill"
+      },
+      "minItems": 2,
+      "title": "Partner Drills",
+      "type": "array"
+    }
+  },
+  "required": [
+    "week",
+    "title",
+    "theme",
+    "learning_objectives",
+    "phrases",
+    "street_missions",
+    "partner_drills"
+  ],
+  "title": "WeekCurriculum",
+  "type": "object"
+}

@@ -1,0 +1,150 @@
+{
+  "$defs": {
+    "NoticingEntry": {
+      "additionalProperties": false,
+      "description": "Real phrase overheard during a street mission or conversation, mined into Anki.",
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 3,
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "date": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Date",
+          "type": "string"
+        },
+        "context": {
+          "minLength": 3,
+          "title": "Context",
+          "type": "string"
+        },
+        "spoken_phonetic": {
+          "minLength": 2,
+          "title": "Spoken Phonetic",
+          "type": "string"
+        },
+        "spoken_kannada": {
+          "minLength": 1,
+          "title": "Spoken Kannada",
+          "type": "string"
+        },
+        "english_meaning": {
+          "minLength": 2,
+          "title": "English Meaning",
+          "type": "string"
+        },
+        "literal_gloss": {
+          "minLength": 2,
+          "title": "Literal Gloss",
+          "type": "string"
+        },
+        "production_prompt": {
+          "minLength": 5,
+          "title": "Production Prompt",
+          "type": "string"
+        },
+        "transfer": {
+          "$ref": "#/$defs/TransferNote"
+        },
+        "audio_voice": {
+          "default": "male",
+          "enum": [
+            "male",
+            "female"
+          ],
+          "title": "Audio Voice",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "id",
+        "date",
+        "context",
+        "spoken_phonetic",
+        "spoken_kannada",
+        "english_meaning",
+        "literal_gloss",
+        "production_prompt",
+        "transfer"
+      ],
+      "title": "NoticingEntry",
+      "type": "object"
+    },
+    "TransferNote": {
+      "additionalProperties": false,
+      "description": "Cross-linguistic bridge from spoken Telugu and Hindi to spoken Kannada.",
+      "properties": {
+        "telugu_phonetic": {
+          "description": "Spoken Telugu comparison in phonetic romanization (never Telugu script).",
+          "minLength": 1,
+          "title": "Telugu Phonetic",
+          "type": "string"
+        },
+        "telugu_relation": {
+          "enum": [
+            "cognate",
+            "structural_parallel",
+            "false_friend",
+            "distinct"
+          ],
+          "title": "Telugu Relation",
+          "type": "string"
+        },
+        "hindi_hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional Hindi structural or lexical parallel.",
+          "title": "Hindi Hint"
+        },
+        "why_it_works": {
+          "description": "Concrete explanation of the shared pattern or trap.",
+          "minLength": 5,
+          "title": "Why It Works",
+          "type": "string"
+        }
+      },
+      "required": [
+        "telugu_phonetic",
+        "telugu_relation",
+        "why_it_works"
+      ],
+      "title": "TransferNote",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Collection of field-mined phrases logged by the learner.",
+  "properties": {
+    "entries": {
+      "items": {
+        "$ref": "#/$defs/NoticingEntry"
+      },
+      "title": "Entries",
+      "type": "array"
+    }
+  },
+  "title": "NoticingLog",
+  "type": "object"
+}
