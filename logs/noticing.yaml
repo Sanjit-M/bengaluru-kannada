@@ -1,0 +1,24 @@
+# Field-mined Bengaluru Kannada phrases overheard during real conversations.
+# Add entries here after completing street missions or partner drills, then run:
+#   uv run kannada-srs validate
+#   uv run kannada-srs build-audio
+#   uv run kannada-srs build-deck
+#
+# Example entry:
+# entries:
+#   - id: mined_001_right_corner
+#     date: "2026-12-06"
+#     context: "Auto driver dropping near Indiranagar 100ft Road"
+#     spoken_phonetic: "ā mūle hatra nil'slā?"
+#     spoken_kannada: "ಆ ಮೂಲೆ ಹತ್ರ ನಿಲ್ಸ್ಲಾ?"
+#     english_meaning: "Shall I stop near that corner?"
+#     literal_gloss: "that corner near stop-Q?"
+#     production_prompt: "Ask a driver or confirm: Shall I stop near that corner?"
+#     audio_voice: male
+#     transfer:
+#       telugu_phonetic: "ā mūla daggara āpalā?"
+#       telugu_relation: cognate
+#       why_it_works: "mūle (Kannada) and mūla (Telugu) are direct cognates for corner; -lā maps to Telugu -lā shall-I."
+#     notes: "Driver used nil'slā (contracted nillisuvudā) at the turn."
+
+entries: []
