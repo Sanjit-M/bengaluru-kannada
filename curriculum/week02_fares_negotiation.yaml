@@ -1,0 +1,782 @@
+week: 2
+title: Fares, UPI & Ride Negotiation
+theme: Asking prices, reading key Bengaluru numbers, negotiating calmly, paying via UPI, and handling live cab logistics.
+daily_new_cap: 8
+learning_objectives:
+  - Ask the fare, request the meter, and negotiate without sounding confrontational
+  - Recognize and produce essential fare numbers (10, 20, 30, 50, 100, 200, 500)
+  - Handle UPI, PhonePe, QR code, and cash change exchanges completely in Kannada
+  - Complete 3 street missions and 2 partner drills under realistic negotiation pressure
+
+phrases:
+  # Day 1: Asking fare & meter
+  - id: w2_d1_eshtu_agutte
+    week: 2
+    day: 1
+    topic: fares
+    situation: Asking the fare
+    spoken_phonetic: "Indiranagar-ge eṣṭu āgutte?"
+    spoken_kannada: "ಇಂದಿರಾನಗರಕ್ಕೆ ಎಷ್ಟು ಆಗುತ್ತೆ?"
+    english_meaning: "How much will it cost to Indiranagar?"
+    literal_gloss: "Indiranagar-to how-much becomes?"
+    production_prompt: "Ask an auto driver how much the ride to Indiranagar will cost."
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "Indiranagar-ki enta avutundi?"
+      telugu_relation: structural_parallel
+      hindi_hint: "Indiranagar kā kitnā hogā?"
+      why_it_works: "eṣṭu maps to Telugu enta (how much), and āgutte maps 1-to-1 to Telugu avutundi (becomes/costs)."
+
+  - id: w2_d1_meter_haki
+    week: 2
+    day: 1
+    topic: fares
+    situation: Requesting the meter
+    spoken_phonetic: "meter hāki aṇṇa"
+    spoken_kannada: "ಮೀಟರ್ ಹಾಕಿ ಅಣ್ಣ"
+    english_meaning: "Put the meter on, brother"
+    literal_gloss: "meter put brother"
+    production_prompt: "Ask the auto driver to go by the meter."
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "meter veyyaṇḍi anna"
+      telugu_relation: structural_parallel
+      hindi_hint: "meter lagāo bhaiya"
+      why_it_works: "hāki (from hāku = put/apply) works across dozens of Bengaluru phrases: meter hāki, seatbelt hāki, lock hāki."
+
+  - id: w2_d1_eshtu_kodbeku
+    week: 2
+    day: 1
+    topic: fares
+    situation: Settling up at drop-off
+    spoken_phonetic: "aṇṇa, eṣṭu koḍbēku?"
+    spoken_kannada: "ಅಣ್ಣ, ಎಷ್ಟು ಕೊಡ್ಬೇಕು?"
+    english_meaning: "Brother, how much should I pay?"
+    literal_gloss: "brother, how-much give-must?"
+    production_prompt: "Ask at the end of a ride or at a shop how much you owe."
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "anna, enta ivvāli?"
+      telugu_relation: structural_parallel
+      hindi_hint: "bhaiya, kitnā denā hai?"
+      why_it_works: "koḍ- (give) + -bēku (must) contracts cleanly to koḍbēku, parallel to Telugu ivvāli."
+
+  - id: w2_d1_change_illa
+    week: 2
+    day: 1
+    topic: fares
+    situation: Saying you have no change
+    spoken_phonetic: "nanna hatra change illa"
+    spoken_kannada: "ನನ್ನ ಹತ್ರ ಚೇಂಜ್ ಇಲ್ಲ"
+    english_meaning: "I don't have change"
+    literal_gloss: "my near change not-exists"
+    production_prompt: "Tell a driver or cashier that you don't have change on you."
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "nā daggara change lēdu"
+      telugu_relation: structural_parallel
+      hindi_hint: "mere pās chhuṭṭā nahīṁ hai"
+      why_it_works: "Possession of items on your person uses 'my near' (nanna hatra) + ide/illa, matching Telugu nā daggara undi/lēdu."
+
+  # Day 2: Essential Bengaluru fare numbers
+  - id: w2_d2_ten_twenty_thirty
+    week: 2
+    day: 2
+    topic: numbers
+    situation: Small fare increments
+    spoken_phonetic: "hattu, ippattu, mūvattu"
+    spoken_kannada: "ಹತ್ತು, ಇಪ್ಪತ್ತು, ಮೂವತ್ತು"
+    english_meaning: "Ten, twenty, thirty"
+    literal_gloss: "10, 20, 30"
+    production_prompt: "Say the numbers 10, 20, 30 in Kannada."
+    register: neutral_polite
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "padi, iravai, muppai"
+      telugu_relation: cognate
+      hindi_hint: "das, bīs, tīs"
+      why_it_works: "Kannada h- corresponds historically to Telugu p- (hattu vs padi, hōgu vs pō). ippattu/iravai and mūvattu/muppai share Dravidian roots."
+
+  - id: w2_d2_fifty_hundred
+    week: 2
+    day: 2
+    topic: numbers
+    situation: Core auto fares
+    spoken_phonetic: "aivattu, nūru"
+    spoken_kannada: "ಐವತ್ತು, ನೂರು"
+    english_meaning: "Fifty, one hundred"
+    literal_gloss: "50, 100"
+    production_prompt: "Say 50 and 100 in Kannada."
+    register: neutral_polite
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "yābhai, nūru"
+      telugu_relation: cognate
+      hindi_hint: "pachās, sau"
+      why_it_works: "nūru (100) is identical in both spoken Telugu and Kannada."
+
+  - id: w2_d2_two_five_hundred
+    week: 2
+    day: 2
+    topic: numbers
+    situation: Longer ride & note sizes
+    spoken_phonetic: "innūru, ainūru"
+    spoken_kannada: "ಇನ್ನೂರು, ಐನೂರು"
+    english_meaning: "Two hundred, five hundred"
+    literal_gloss: "200, 500"
+    production_prompt: "Say 200 and 500 in Kannada (as in a 200-rupee fare or a 500-rupee note)."
+    register: neutral_polite
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "reṇḍu vandalu, aidu vandalu"
+      telugu_relation: cognate
+      hindi_hint: "do sau, pāñch sau"
+      why_it_works: "Kannada compounds eradu+nūru -> innūru and aidu+nūru -> ainūru directly on nūru."
+    usage_note: "For odd fares like 130 or 140, locals frequently say 'one-thirty' or 'nūr-mūvattu'. Start with round tens and hundreds."
+
+  - id: w2_d2_aivattu_rupai_kodtini
+    week: 2
+    day: 2
+    topic: numbers
+    situation: Paying a specific amount
+    spoken_phonetic: "aivattu rūpāyi koḍtīni"
+    spoken_kannada: "ಐವತ್ತು ರೂಪಾಯಿ ಕೊಡ್ತೀನಿ"
+    english_meaning: "I'll give 50 rupees"
+    literal_gloss: "fifty rupees give-will-I"
+    production_prompt: "Counter-offer a driver: 'I'll give 50 rupees.'"
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "yābhai rūpāyalu istānu"
+      telugu_relation: structural_parallel
+      hindi_hint: "pachās rupaye dūṅgā"
+      why_it_works: "koḍtīni = I will give / I'm giving. Swap any number in front of rūpāyi koḍtīni."
+
+  # Day 3: Polite Negotiation
+  - id: w2_d3_tumba_jasti
+    week: 2
+    day: 3
+    topic: negotiation
+    situation: Reacting to a high quote
+    spoken_phonetic: "tumbā jāsti āytu aṇṇa"
+    spoken_kannada: "ತುಂಬಾ ಜಾಸ್ತಿ ಆಯ್ತು ಅಣ್ಣ"
+    english_meaning: "That's way too much, brother"
+    literal_gloss: "very much became brother"
+    production_prompt: "Push back calmly when an auto driver quotes an inflated fare."
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "chālā ekkuva aindi anna"
+      telugu_relation: structural_parallel
+      hindi_hint: "bahut zyādā ho gayā bhaiya"
+      why_it_works: "jāsti comes from the same Perso-Arabic root as Hindi zyādā. āytu = became (aindi / ho gayā)."
+
+  - id: w2_d3_swalpa_kammi
+    week: 2
+    day: 3
+    topic: negotiation
+    situation: Asking for a discount
+    spoken_phonetic: "swalpa kammi māḍi"
+    spoken_kannada: "ಸ್ವಲ್ಪ ಕಮ್ಮಿ ಮಾಡಿ"
+    english_meaning: "Make it a little less / reduce it a bit"
+    literal_gloss: "a-little less do"
+    production_prompt: "Ask a driver or vendor politely to lower the price a bit."
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "konchem takkuva cheyyaṇḍi"
+      telugu_relation: structural_parallel
+      hindi_hint: "thoḍā kam karo"
+      why_it_works: "Direct bridge from Hindi 'kam': kammi + māḍi (do)."
+
+  - id: w2_d3_ashtu_agalla
+    week: 2
+    day: 3
+    topic: negotiation
+    situation: Setting a firm boundary
+    spoken_phonetic: "aṣṭu āgalla aṇṇa"
+    spoken_kannada: "ಅಷ್ಟು ಆಗಲ್ಲ ಅಣ್ಣ"
+    english_meaning: "That much won't work, brother"
+    literal_gloss: "that-much happen-not brother"
+    production_prompt: "Firmly but politely decline an unreasonable quote: 'That much won't work, brother.'"
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "anta avvadu anna"
+      telugu_relation: structural_parallel
+      hindi_hint: "utnā nahīṁ ho pāyegā bhaiya"
+      why_it_works: "eṣṭu (how much) vs aṣṭu (that much), paired with colloquial āgalla (won't happen/work)."
+
+  - id: w2_d3_nuru_kodtini
+    week: 2
+    day: 3
+    topic: negotiation
+    situation: Making a counter-offer
+    spoken_phonetic: "nūru rūpāyi koḍtīni, bartīrā?"
+    spoken_kannada: "ನೂರು ರೂಪಾಯಿ ಕೊಡ್ತೀನಿ, ಬರ್ತೀರಾ?"
+    english_meaning: "I'll give 100 rupees, will you come?"
+    literal_gloss: "hundred rupees give-will-I, come-will-you?"
+    production_prompt: "Offer 100 rupees and ask if the driver will take the ride."
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "nūru rūpāyalu istānu, vastārā?"
+      telugu_relation: structural_parallel
+      hindi_hint: "sau rupaye dūṅgā, āoge?"
+      why_it_works: "Combines Week 1 bartīrā with Week 2 koḍtīni in one clean negotiation turn."
+
+  - id: w2_d3_sari_hogona
+    week: 2
+    day: 3
+    topic: negotiation
+    situation: Closing the deal
+    spoken_phonetic: "sari, hōgōṇa"
+    spoken_kannada: "ಸರಿ, ಹೋಗೋಣ"
+    english_meaning: "Okay, let's go"
+    literal_gloss: "okay, go-let's"
+    production_prompt: "Agree on the fare and say 'Okay, let's go.'"
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "sarē, veḷdām"
+      telugu_relation: structural_parallel
+      hindi_hint: "chalo, chalte haiṁ"
+      why_it_works: "Verb stem + -ōṇa means 'let's ...' (hōgōṇa = let's go, nōḍōṇa = let's see), mapping to Telugu -dām."
+
+  - id: w2_d3_bere_auto
+    week: 2
+    day: 3
+    topic: negotiation
+    situation: Walking away politely
+    spoken_phonetic: "bēḍa aṇṇa, bēre auto nōḍtīni"
+    spoken_kannada: "ಬೇಡ ಅಣ್ಣ, ಬೇರೆ ಆಟೋ ನೋಡ್ತೀನಿ"
+    english_meaning: "No thanks brother, I'll look for another auto"
+    literal_gloss: "don't-want brother, other auto look-will-I"
+    production_prompt: "Walk away politely when a driver refuses to budge on a bad fare."
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "vaddhu anna, vēre auto chūstānu"
+      telugu_relation: cognate
+      hindi_hint: "nahīṁ bhaiya, dūsrā auto dekhtā hūṁ"
+      why_it_works: "bēre (other) is a direct cognate of Telugu vēre (Kannada b- often maps to Telugu v-)."
+
+  # Day 4: UPI, QR & Change
+  - id: w2_d4_upi_ideya
+    week: 2
+    day: 4
+    topic: payment
+    situation: Checking digital payment
+    spoken_phonetic: "UPI ideyā?"
+    spoken_kannada: "ಯುಪಿಐ ಇದೆಯಾ?"
+    english_meaning: "Do you take UPI?"
+    literal_gloss: "UPI exists-Q?"
+    production_prompt: "Ask a driver or shopkeeper if they accept UPI."
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "UPI undā?"
+      telugu_relation: structural_parallel
+      hindi_hint: "UPI hai kyā?"
+      why_it_works: "Works anywhere in Bengaluru: UPI ideyā, GPay ideyā, PhonePe ideyā."
+
+  - id: w2_d4_phonepe_madla
+    week: 2
+    day: 4
+    topic: payment
+    situation: Offering to pay via app
+    spoken_phonetic: "PhonePe māḍlā?"
+    spoken_kannada: "ಫೋನ್‌ಪೇ ಮಾಡ್ಲಾ?"
+    english_meaning: "Shall I pay by PhonePe?"
+    literal_gloss: "PhonePe do-shall-I?"
+    production_prompt: "Ask a driver or vendor 'Shall I PhonePe?'"
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "PhonePe cheyyalā?"
+      telugu_relation: structural_parallel
+      hindi_hint: "PhonePe karūṁ?"
+      why_it_works: "Verb stem + -lā ('shall I?') is identical in function and tone to Telugu -lā (cheyyalā)."
+
+  - id: w2_d4_qr_torsi
+    week: 2
+    day: 4
+    topic: payment
+    situation: Asking for QR scanner
+    spoken_phonetic: "QR code tōr'si aṇṇa"
+    spoken_kannada: "ಕ್ಯೂಆರ್ ಕೋಡ್ ತೋರ್ಸಿ ಅಣ್ಣ"
+    english_meaning: "Show the QR code, brother"
+    literal_gloss: "QR code show brother"
+    production_prompt: "Ask a driver or shopkeeper to show their QR code."
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "QR code chūpinchaṇḍi anna"
+      telugu_relation: structural_parallel
+      hindi_hint: "QR code dikhāo bhaiya"
+      why_it_works: "Formal 'tōrisi' contracts in Bengaluru to two syllables: tōr'si."
+
+  - id: w2_d4_madidini_check
+    week: 2
+    day: 4
+    topic: payment
+    situation: Confirming payment sent
+    spoken_phonetic: "māḍidīni, check māḍi"
+    spoken_kannada: "ಮಾಡಿದೀನಿ, ಚೆಕ್ ಮಾಡಿ"
+    english_meaning: "I've sent it, please check"
+    literal_gloss: "have-done, check do"
+    production_prompt: "After sending UPI payment, tell the driver 'I've done it, please check.'"
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "chēsānu, check cheyyaṇḍi"
+      telugu_relation: structural_parallel
+      hindi_hint: "kar diyā, check kar lo"
+      why_it_works: "māḍidīni (contracted from māḍiddēne) is the everyday Bengaluru perfect 'I have done it'."
+
+  - id: w2_d4_baki_kodi
+    week: 2
+    day: 4
+    topic: payment
+    situation: Asking for remaining cash
+    spoken_phonetic: "bāki koḍi aṇṇa"
+    spoken_kannada: "ಬಾಕಿ ಕೊಡಿ ಅಣ್ಣ"
+    english_meaning: "Give me the remaining change, brother"
+    literal_gloss: "balance give brother"
+    production_prompt: "You handed over a 500 note. Ask for the remaining balance."
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "migilindi ivvaṇḍi anna"
+      telugu_relation: structural_parallel
+      hindi_hint: "bākī de do bhaiya"
+      why_it_works: "bāki is shared directly with Hindi bākī; pair it with koḍi (please give)."
+
+  # Day 5: Live Cab & Traffic Logistics
+  - id: w2_d5_traffic_tumba
+    week: 2
+    day: 5
+    topic: logistics
+    situation: Commenting on Bengaluru traffic
+    spoken_phonetic: "traffic tumbā ide"
+    spoken_kannada: "ಟ್ರಾಫಿಕ್ ತುಂಬಾ ಇದೆ"
+    english_meaning: "There's a lot of traffic"
+    literal_gloss: "traffic full/very is"
+    production_prompt: "Say naturally that there is heavy traffic."
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "traffic chālā undi"
+      telugu_relation: structural_parallel
+      hindi_hint: "traffic bahut hai"
+      why_it_works: "tumbā (very/a lot) sits right before adjectives or ide, just like Telugu chālā."
+
+  - id: w2_d5_uturn_togolli
+    week: 2
+    day: 5
+    topic: logistics
+    situation: Directing a U-turn
+    spoken_phonetic: "munde U-turn togoḷḷi"
+    spoken_kannada: "ಮುಂದೆ ಯು-ಟರ್ನ್ ತಗೊಳ್ಳಿ"
+    english_meaning: "Take a U-turn ahead"
+    literal_gloss: "ahead U-turn take"
+    production_prompt: "Tell a cab or auto driver to take a U-turn ahead."
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "mundu U-turn tīsukōṇḍi"
+      telugu_relation: structural_parallel
+      hindi_hint: "āge U-turn le lo"
+      why_it_works: "Reuses Week 1's munde + togoḷḷi frame with zero new grammar."
+
+  - id: w2_d5_ac_on_madi
+    week: 2
+    day: 5
+    topic: logistics
+    situation: Cab comfort request
+    spoken_phonetic: "swalpa AC on māḍi aṇṇa"
+    spoken_kannada: "ಸ್ವಲ್ಪ ಎಸಿ ಆನ್ ಮಾಡಿ ಅಣ್ಣ"
+    english_meaning: "Please turn on the AC a little, brother"
+    literal_gloss: "a-little AC on do brother"
+    production_prompt: "Politely ask a cab driver to turn on the AC."
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "konchem AC on cheyyaṇḍi anna"
+      telugu_relation: structural_parallel
+      hindi_hint: "thoḍā AC on karo bhaiya"
+      why_it_works: "swalpa softens any imperative request in Kannada, just like konchem in Telugu."
+
+  - id: w2_d5_illi_drop_saku
+    week: 2
+    day: 5
+    topic: logistics
+    situation: Ending a ride early due to traffic
+    spoken_phonetic: "illi drop māḍi, sāku"
+    spoken_kannada: "ಇಲ್ಲಿ ಡ್ರಾಪ್ ಮಾಡಿ, ಸಾಕು"
+    english_meaning: "Drop me here, that's enough"
+    literal_gloss: "here drop do, enough"
+    production_prompt: "Traffic is stuck near your building. Tell the driver to drop you right here, that's enough."
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "ikkaḍa drop cheyyaṇḍi, chālu"
+      telugu_relation: structural_parallel
+      hindi_hint: "yahāṁ drop kar do, bas"
+      why_it_works: "sāku ('enough', Telugu chālu) signals cleanly that the ride is done."
+
+clozes:
+  - id: w2_cloze_eshtu_agutte
+    week: 2
+    day: 1
+    topic: fares
+    grammar_pattern: "Question word eṣṭu (how much)"
+    prompt_context: "Ask how much it costs to MG Road."
+    sentence_with_blank: "MG Road-ge ___ āgutte?"
+    target_phonetic: "eṣṭu"
+    full_spoken_phonetic: "MG Road-ge eṣṭu āgutte?"
+    full_spoken_kannada: "ಎಂಜಿ ರೋಡ್‌ಗೆ ಎಷ್ಟು ಆಗುತ್ತೆ?"
+    english_meaning: "How much will it cost to MG Road?"
+    contrast_hint: "eṣṭu = how much (Telugu enta) vs aṣṭu = that much (Telugu anta)."
+    transfer:
+      telugu_phonetic: "MG Road-ki enta avutundi?"
+      telugu_relation: structural_parallel
+      why_it_works: "e- question root parallels Telugu e-."
+    audio_voice: female
+
+  - id: w2_cloze_ashtu_agalla
+    week: 2
+    day: 3
+    topic: negotiation
+    grammar_pattern: "Correlative pair eṣṭu / aṣṭu + negative -alla"
+    prompt_context: "Push back on a 300-rupee quote: 'That much won't work, brother.'"
+    sentence_with_blank: "aṣṭu ___ aṇṇa"
+    target_phonetic: "āgalla"
+    full_spoken_phonetic: "aṣṭu āgalla aṇṇa"
+    full_spoken_kannada: "ಅಷ್ಟು ಆಗಲ್ಲ ಅಣ್ಣ"
+    english_meaning: "That much won't work, brother"
+    contrast_hint: "āgutte (it works / costs) vs āgalla (it won't work)."
+    transfer:
+      telugu_phonetic: "anta avvadu anna"
+      telugu_relation: structural_parallel
+      why_it_works: "Colloquial -alla negates āg- just like -adu negates avv- in Telugu."
+    audio_voice: male
+
+  - id: w2_cloze_kodtini_kodi
+    week: 2
+    day: 3
+    topic: negotiation
+    grammar_pattern: "1st-person -tīni vs imperative -i"
+    prompt_context: "Say 'I'll give 200 rupees.'"
+    sentence_with_blank: "innūru rūpāyi ___"
+    target_phonetic: "koḍtīni"
+    full_spoken_phonetic: "innūru rūpāyi koḍtīni"
+    full_spoken_kannada: "ಇನ್ನೂರು ರೂಪಾಯಿ ಕೊಡ್ತೀನಿ"
+    english_meaning: "I'll give 200 rupees"
+    contrast_hint: "koḍtīni (I will give) vs koḍi (please give me)."
+    transfer:
+      telugu_phonetic: "reṇḍu vandalu istānu"
+      telugu_relation: structural_parallel
+      why_it_works: "-tīni marks 'I will / I do', parallel to Telugu -tānu."
+    audio_voice: female
+
+  - id: w2_cloze_madla
+    week: 2
+    day: 4
+    topic: payment
+    grammar_pattern: "Offer question -lā (shall I?)"
+    prompt_context: "Ask 'Shall I GPay?'"
+    sentence_with_blank: "GPay ___?"
+    target_phonetic: "māḍlā"
+    full_spoken_phonetic: "GPay māḍlā?"
+    full_spoken_kannada: "ಜಿಪೇ ಮಾಡ್ಲಾ?"
+    english_meaning: "Shall I pay by GPay?"
+    contrast_hint: "māḍlā (shall I do?) vs māḍi (please do) vs māḍidīni (I have done)."
+    transfer:
+      telugu_phonetic: "GPay cheyyalā?"
+      telugu_relation: structural_parallel
+      why_it_works: "-lā attaches directly to verb stems for 'shall I?'."
+    audio_voice: male
+
+  - id: w2_cloze_madidini
+    week: 2
+    day: 4
+    topic: payment
+    grammar_pattern: "Colloquial perfect -idīni (I have done)"
+    prompt_context: "Confirm you've sent the payment: 'I've done it, please check.'"
+    sentence_with_blank: "___, check māḍi"
+    target_phonetic: "māḍidīni"
+    full_spoken_phonetic: "māḍidīni, check māḍi"
+    full_spoken_kannada: "ಮಾಡಿದೀನಿ, ಚೆಕ್ ಮಾಡಿ"
+    english_meaning: "I've done it, please check"
+    contrast_hint: "māḍidīni (I did / have done) vs māḍtīni (I will do / am doing)."
+    transfer:
+      telugu_phonetic: "chēsānu, check cheyyaṇḍi"
+      telugu_relation: structural_parallel
+      why_it_works: "-idīni marks completed past-with-present-relevance in Bengaluru speech."
+    audio_voice: female
+
+  - id: w2_cloze_kammi_jasti
+    week: 2
+    day: 3
+    topic: negotiation
+    grammar_pattern: "Negotiation pair jāsti (too much) vs kammi (less)"
+    prompt_context: "Ask the driver to lower the fare a little."
+    sentence_with_blank: "swalpa ___ māḍi"
+    target_phonetic: "kammi"
+    full_spoken_phonetic: "swalpa kammi māḍi"
+    full_spoken_kannada: "ಸ್ವಲ್ಪ ಕಮ್ಮಿ ಮಾಡಿ"
+    english_meaning: "Make it a little less"
+    contrast_hint: "kammi (less) vs jāsti (too much)."
+    transfer:
+      telugu_phonetic: "konchem takkuva cheyyaṇḍi"
+      telugu_relation: structural_parallel
+      hindi_hint: "thoḍā kam karo"
+      why_it_works: "Direct Hindi loan kam -> kammi."
+    audio_voice: male
+
+  - id: w2_cloze_hogona
+    week: 2
+    day: 3
+    topic: negotiation
+    grammar_pattern: "Cohortative -ōṇa (let's...)"
+    prompt_context: "You agreed on the fare. Say 'Okay, let's go.'"
+    sentence_with_blank: "sari, ___"
+    target_phonetic: "hōgōṇa"
+    full_spoken_phonetic: "sari, hōgōṇa"
+    full_spoken_kannada: "ಸರಿ, ಹೋಗೋಣ"
+    english_meaning: "Okay, let's go"
+    contrast_hint: "hōgōṇa (let's go) vs hōgi (please go) vs hōgtīni (I'll go)."
+    transfer:
+      telugu_phonetic: "sarē, veḷdām"
+      telugu_relation: structural_parallel
+      why_it_works: "-ōṇa is the shared inclusive 'let's' ending."
+    audio_voice: female
+
+  - id: w2_cloze_hatra
+    week: 2
+    day: 1
+    topic: fares
+    grammar_pattern: "Possession on person: nanna hatra"
+    prompt_context: "Tell the cashier you don't have change on you."
+    sentence_with_blank: "nanna ___ change illa"
+    target_phonetic: "hatra"
+    full_spoken_phonetic: "nanna hatra change illa"
+    full_spoken_kannada: "ನನ್ನ ಹತ್ರ ಚೇಂಜ್ ಇಲ್ಲ"
+    english_meaning: "I don't have change"
+    contrast_hint: "Use nanna hatra ('near me' / on me) for cash/items, not nanna oḷage."
+    transfer:
+      telugu_phonetic: "nā daggara change lēdu"
+      telugu_relation: structural_parallel
+      why_it_works: "Mirrors Telugu nā daggara and Hindi mere pās."
+    audio_voice: male
+
+contrasts:
+  - id: w2_contrast_agalla_literary
+    week: 2
+    day: 3
+    topic: negotiation
+    contrast_type: literary_vs_bengaluru
+    prompt: "Convert formal 'āguvudilla' (it won't work) into Bengaluru street speech."
+    trap_or_source: "Literary: āguvudilla"
+    target_phonetic: "āgalla"
+    target_kannada: "ಆಗಲ್ಲ"
+    example_spoken_phonetic: "aṣṭu āgalla aṇṇa"
+    example_spoken_kannada: "ಅಷ್ಟು ಆಗಲ್ಲ ಅಣ್ಣ"
+    example_english: "That much won't work, brother"
+    explanation: "Bengaluru spoken Kannada replaces 5-syllable āguvudilla with 3-syllable āgalla in every negotiation."
+    audio_voice: male
+
+  - id: w2_contrast_madidini_literary
+    week: 2
+    day: 4
+    topic: payment
+    contrast_type: literary_vs_bengaluru
+    prompt: "Convert textbook 'māḍiddēne' (I have done) into Bengaluru spoken Kannada."
+    trap_or_source: "Literary: māḍiddēne"
+    target_phonetic: "māḍidīni"
+    target_kannada: "ಮಾಡಿದೀನಿ"
+    example_spoken_phonetic: "māḍidīni, check māḍi"
+    example_spoken_kannada: "ಮಾಡಿದೀನಿ, ಚೆಕ್ ಮಾಡಿ"
+    example_english: "I've sent it, please check"
+    explanation: "Everyday Bengaluru speakers soften -iddēne to -idīni across all verbs (bandidīni, koṭṭidīni, māḍidīni)."
+    audio_voice: female
+
+  - id: w2_contrast_saku_beku
+    week: 2
+    day: 5
+    topic: logistics
+    contrast_type: minimal_pair_sound
+    prompt: "Say 'that's enough' (watch the vowel and meaning vs bēku 'want')."
+    trap_or_source: "bēku (want) vs Telugu chālu"
+    target_phonetic: "sāku"
+    target_kannada: "ಸಾಕು"
+    example_spoken_phonetic: "illi drop māḍi, sāku"
+    example_spoken_kannada: "ಇಲ್ಲಿ ಡ್ರಾಪ್ ಮಾಡಿ, ಸಾಕು"
+    example_english: "Drop me here, that's enough"
+    explanation: "bēku = want/need, sāku = enough (stops more). Great pair when someone is pouring water, serving food, or driving further."
+    audio_voice: male
+
+  - id: w2_contrast_eshtu_enta
+    week: 2
+    day: 1
+    topic: fares
+    contrast_type: telugu_false_friend
+    prompt: "Ask 'how much?' in Kannada without slipping into Telugu 'enta'."
+    trap_or_source: "Telugu: enta avutundi"
+    target_phonetic: "eṣṭu āgutte"
+    target_kannada: "ಎಷ್ಟು ಆಗುತ್ತೆ"
+    example_spoken_phonetic: "Indiranagar-ge eṣṭu āgutte?"
+    example_spoken_kannada: "ಇಂದಿರಾನಗರಕ್ಕೆ ಎಷ್ಟು ಆಗುತ್ತೆ?"
+    example_english: "How much will it cost to Indiranagar?"
+    explanation: "Remember the curled retroflex cluster -ṣṭ- in eṣṭu (how much) and aṣṭu (that much)."
+    audio_voice: female
+
+  - id: w2_contrast_kodtini_literary
+    week: 2
+    day: 2
+    topic: numbers
+    contrast_type: literary_vs_bengaluru
+    prompt: "Convert formal 'koḍuttēne' (I will give) into Bengaluru speech."
+    trap_or_source: "Literary: koḍuttēne"
+    target_phonetic: "koḍtīni"
+    target_kannada: "ಕೊಡ್ತೀನಿ"
+    example_spoken_phonetic: "nūru rūpāyi koḍtīni"
+    example_spoken_kannada: "ನೂರು ರೂಪಾಯಿ ಕೊಡ್ತೀನಿ"
+    example_english: "I'll give 100 rupees"
+    explanation: "Drop -ut- and change -ēne to -īni: koḍuttēne -> koḍtīni."
+    audio_voice: male
+
+  - id: w2_contrast_torsi_togo
+    week: 2
+    day: 4
+    topic: payment
+    contrast_type: register_pair
+    prompt: "Say 'please show' in crisp Bengaluru speech."
+    trap_or_source: "Formal: tōrisi"
+    target_phonetic: "tōr'si"
+    target_kannada: "ತೋರ್ಸಿ"
+    example_spoken_phonetic: "QR code tōr'si aṇṇa"
+    example_spoken_kannada: "ಕ್ಯೂಆರ್ ಕೋಡ್ ತೋರ್ಸಿ ಅಣ್ಣ"
+    example_english: "Show the QR code, brother"
+    explanation: "Same Bengaluru contraction rule as nil'si (nillisi): drop the short middle -i-."
+    audio_voice: female
+
+street_missions:
+  - id: w2_mission_fare_negotiation
+    week: 2
+    title: Check the fare or ask for meter before boarding
+    setting: Street-hailed auto stand (for a short local hop)
+    duration_sec: 45
+    goal: "Ask the fare, ask for meter or counter-offer calmly once, and close with either sari hōgōṇa or bēḍa aṇṇa."
+    opening_lines:
+      - spoken_phonetic: "aṇṇa, [Destination]-ge eṣṭu āgutte?"
+        english: "Brother, how much will it cost to [Destination]?"
+      - spoken_phonetic: "meter hāki aṇṇa"
+        english: "Put the meter on, brother"
+    likely_local_replies:
+      - spoken_phonetic: "innūru āgutte sār, traffic ide"
+        meaning: "It'll be 200 sir, there's traffic"
+        your_response_phonetic: "tumbā jāsti āytu aṇṇa, nūr-aivattu koḍtīni"
+        your_response_english: "That's too much brother, I'll give 150"
+      - spoken_phonetic: "illa sār, aṣṭakke baralla"
+        meaning: "No sir, won't come for that much"
+        your_response_phonetic: "bēḍa aṇṇa, bēre auto nōḍtīni"
+        your_response_english: "No thanks brother, I'll look for another auto"
+      - spoken_phonetic: "sari banni sār"
+        meaning: "Okay come sir"
+        your_response_phonetic: "sari, hōgōṇa"
+        your_response_english: "Okay, let's go"
+    recovery_phrase: "swalpa nidāna hēḷi, nān Kannada kalītā idīni"
+    noticing_prompt: "Write down the exact reason or excuse the driver gave (for example 'empty return', 'one-way', 'traffic') in logs/noticing.yaml."
+
+  - id: w2_mission_upi_checkout
+    week: 2
+    title: Complete a full UPI or cash payment in Kannada
+    setting: Auto drop-off, corner tea shop, or kirana store
+    duration_sec: 40
+    goal: "Ask the total, ask for UPI or QR, confirm payment sent, or ask for change without English sentences."
+    opening_lines:
+      - spoken_phonetic: "aṇṇa, eṣṭu āytu? UPI ideyā?"
+        english: "Brother, how much was it? Do you have UPI?"
+      - spoken_phonetic: "PhonePe māḍlā?"
+        english: "Shall I PhonePe?"
+    likely_local_replies:
+      - spoken_phonetic: "haudu, illi scan māḍi"
+        meaning: "Yes, scan here"
+        your_response_phonetic: "māḍidīni, check māḍi"
+        your_response_english: "I've done it, please check"
+      - spoken_phonetic: "cash koḍi sār, network illa"
+        meaning: "Give cash sir, no network"
+        your_response_phonetic: "nanna hatra ainūru ide, change ideyā?"
+        your_response_english: "I have 500, do you have change?"
+    recovery_phrase: "swalpa nidāna hēḷi, nān Kannada kalītā idīni"
+    noticing_prompt: "Note what word the driver or shopkeeper used for 'received/came through' (often 'bantu' or 'āytu')."
+
+  - id: w2_mission_cab_adjustment
+    week: 2
+    title: Handle one comfort or drop-off adjustment in a cab
+    setting: Uber / Ola / Namma Yatri ride in Bengaluru traffic
+    duration_sec: 35
+    goal: "Ask for AC or a U-turn, or end the ride early near traffic using illi drop māḍi, sāku."
+    opening_lines:
+      - spoken_phonetic: "swalpa AC on māḍi aṇṇa"
+        english: "Please turn on the AC a little, brother"
+      - spoken_phonetic: "traffic tumbā ide, illi drop māḍi, sāku"
+        english: "Traffic is heavy, drop me here, that's enough"
+    likely_local_replies:
+      - spoken_phonetic: "sari sār, illi side-ge nil'stīni"
+        meaning: "Okay sir, I'll stop to the side here"
+        your_response_phonetic: "sari aṇṇa, thank you"
+        your_response_english: "Okay brother, thank you"
+      - spoken_phonetic: "āytu sār, ondu nimisha"
+        meaning: "Sure sir, one minute"
+        your_response_phonetic: "paravāgilla"
+        your_response_english: "No problem"
+    recovery_phrase: "swalpa nidāna hēḷi, nān Kannada kalītā idīni"
+    noticing_prompt: "Log one driver confirmation word (such as āytu, sari, or nil'stīni) into logs/noticing.yaml."
+
+partner_drills:
+  - id: w2_drill_fare_bargain
+    week: 2
+    title: Tough Bengaluru auto negotiation role-play
+    format: info_gap_roleplay
+    duration_min: 10
+    learner_brief: "Your budget cap is 150 rupees, and you only have a 500-rupee note plus UPI. Hail the auto, negotiate down from the driver's high quote, guide two turns, and finish payment."
+    partner_brief: "Start by quoting 250 rupees for a short ride. Reject the first counter-offer (say 'aṣṭu āgalla'), accept 150 only on the second push or say you have no change for 500 so the learner must switch to UPI."
+    recast_rules:
+      - "Stay in character as a Bengaluru auto driver until the round ends."
+      - "If the learner drops into Telugu (like 'enta' or 'vaddhu') or textbook Kannada, answer naturally while modeling the Bengaluru phrase in your reply."
+      - "Give 2 specific recasts at the end, never grammar terminology."
+    target_phrases:
+      - "eṣṭu āgutte?"
+      - "tumbā jāsti āytu aṇṇa"
+      - "swalpa kammi māḍi"
+      - "nūr-aivattu koḍtīni"
+      - "UPI ideyā? māḍidīni, check māḍi"
+    debrief_questions:
+      - "Did you reach for Telugu numbers or modals under negotiation pressure?"
+      - "Which phrase felt automatic vs slow?"
+
+  - id: w2_drill_full_ride_fluency
+    week: 2
+    title: 60 / 45 / 30 second complete ride fluency drill
+    format: fluency_60_45_30
+    duration_min: 6
+    learner_brief: "Play out an entire short auto ride aloud with zero new vocabulary: hail, ask fare, agree, give 2 turns, stop at the gate, ask UPI, confirm sent. Run it in 60s, then 45s, then 30s."
+    partner_brief: "Play the driver with minimal one-word prompts ('elli?', 'nūru', 'scan māḍi') so the learner drives the pace across the 60s, 45s, and 30s rounds."
+    recast_rules:
+      - "Keep the timer moving; do not pause mid-round for pronunciation fixes."
+      - "After the 30s round, tell the learner which single sentence sounded most like a local."
+    target_phrases:
+      - "Indiranagar-ge hōgtīrā?"
+      - "eṣṭu āgutte?"
+      - "sari, hōgōṇa"
+      - "illi nil'si"
+      - "māḍidīni, check māḍi"
+    debrief_questions:
+      - "At 30 seconds, could you chain directions into payment without pausing to translate?"

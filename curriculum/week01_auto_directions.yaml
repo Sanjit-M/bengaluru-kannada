@@ -1,0 +1,765 @@
+week: 1
+title: Autos, Cabs & Directions
+theme: Surviving your first week of Bengaluru auto and cab rides using natural colloquial Kannada, anchored to spoken Telugu and Hindi.
+daily_new_cap: 8
+learning_objectives:
+  - Hail an auto driver politely and ask if they will go to your destination using -ge
+  - Direct a driver live using right, left, straight, ahead, back, and stop
+  - Express want, refusal, knowledge, and existence without falling into Telugu false friends
+  - Complete 3 short street micro-missions and 2 partner drills in Bengaluru Kannada
+
+phrases:
+  # Day 1: Attention, politeness, core responses
+  - id: w1_d1_anna
+    week: 1
+    day: 1
+    topic: politeness
+    situation: Getting attention (male)
+    spoken_phonetic: "aṇṇa!"
+    spoken_kannada: "ಅಣ್ಣ!"
+    english_meaning: "Brother! / Excuse me (to a man)"
+    literal_gloss: "elder-brother!"
+    production_prompt: "Call out politely to get a male auto driver or shopkeeper's attention."
+    production_cue: "Standard Bengaluru respectful-casual opener"
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "anna!"
+      telugu_relation: cognate
+      hindi_hint: "bhaiya!"
+      why_it_works: "Same Dravidian kinship word as Telugu anna, with retroflex double -ṇṇ-."
+    usage_note: "Use aṇṇa for auto drivers, delivery riders, and shopkeepers; use akka for women. Avoid 'boss' unless joking with peers."
+
+  - id: w1_d1_sari
+    week: 1
+    day: 1
+    topic: politeness
+    situation: Agreeing / acknowledging
+    spoken_phonetic: "sari, paravāgilla"
+    spoken_kannada: "ಸರಿ, ಪರವಾಗಿಲ್ಲ"
+    english_meaning: "Okay, no problem / it's fine"
+    literal_gloss: "right, no-matter"
+    production_prompt: "Tell someone politely: 'Okay, no problem' (e.g. when a driver apologizes or changes drop point)."
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "sarē, paravālēdu"
+      telugu_relation: cognate
+      hindi_hint: "ṭhīk hai, kōī bāt nahīṁ"
+      why_it_works: "Both sari/sarē and paravāgilla/paravālēdu share the exact same roots and negative endings (-illa vs -lēdu)."
+
+  - id: w1_d1_haudu_illa
+    week: 1
+    day: 1
+    topic: core_responses
+    situation: Confirming or denying
+    spoken_phonetic: "haudu / illa"
+    spoken_kannada: "ಹೌದು / ಇಲ್ಲ"
+    english_meaning: "Yes / No"
+    literal_gloss: "it-is-so / not-exist"
+    production_prompt: "Say 'Yes' and 'No' in colloquial Bengaluru Kannada."
+    register: neutral_polite
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "avunu / lēdu (or kādu)"
+      telugu_relation: structural_parallel
+      hindi_hint: "hāṁ / nahīṁ"
+      why_it_works: "haudu parallels Telugu avunu; illa covers both Telugu lēdu (doesn't exist) and general 'no'."
+
+  - id: w1_d1_slow_learning
+    week: 1
+    day: 1
+    topic: recovery
+    situation: Conversation recovery
+    spoken_phonetic: "swalpa nidāna hēḷi, nān Kannada kalītā idīni"
+    spoken_kannada: "ಸ್ವಲ್ಪ ನಿಧಾನ ಹೇಳಿ, ನಾನ್ ಕನ್ನಡ ಕಲೀತಾ ಇದೀನಿ"
+    english_meaning: "Speak a little slowly, I'm learning Kannada"
+    literal_gloss: "a-little slow say, I Kannada learning am"
+    production_prompt: "Ask a local who is speaking too fast to slow down because you are learning Kannada."
+    production_cue: "Your emergency parachute sentence"
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "konchem mellagā cheppandi, nēnu Kannada nērchukuṇṭunnānu"
+      telugu_relation: structural_parallel
+      hindi_hint: "thoḍā dhīre boliye, main Kannada sīkh rahā hūṁ"
+      why_it_works: "Continuous verb stem + -tā idīni mirrors Telugu -tunnānu and Hindi 'rahā hūṁ'. Saying this immediately makes drivers patient."
+
+  # Day 2: Hailing & Destination -ge
+  - id: w1_d2_indiranagar_hogtira
+    week: 1
+    day: 2
+    topic: destination
+    situation: Hailing an auto
+    spoken_phonetic: "aṇṇa, Indiranagar-ge hōgtīrā?"
+    spoken_kannada: "ಅಣ್ಣ, ಇಂದಿರಾನಗರಕ್ಕೆ ಹೋಗ್ತೀರಾ?"
+    english_meaning: "Brother, will you go to Indiranagar?"
+    literal_gloss: "brother, Indiranagar-to go-will-you?"
+    production_prompt: "Hail an auto driver and ask if he will go to Indiranagar."
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "anna, Indiranagar-ki veḷtārā?"
+      telugu_relation: structural_parallel
+      hindi_hint: "bhaiya, Indiranagar chaloge?"
+      why_it_works: "Kannada destination -ge/-kke maps 1-to-1 to Telugu -ki/-ku, and polite question ending -tīrā maps to Telugu -tārā."
+    usage_note: "For English place names, Bengaluru speech almost always uses -ge (Indiranagar-ge, Metro-ge). Rising pitch at the end marks the yes/no question."
+
+  - id: w1_d2_koramangala_bartira
+    week: 1
+    day: 2
+    topic: destination
+    situation: Asking a cab or auto to come
+    spoken_phonetic: "Koramangala-ge bartīrā?"
+    spoken_kannada: "ಕೋರಮಂಗಲಗೆ ಬರ್ತೀರಾ?"
+    english_meaning: "Will you come to Koramangala?"
+    literal_gloss: "Koramangala-to come-will-you?"
+    production_prompt: "Ask an auto driver standing nearby if he will come to Koramangala."
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "Koramangala-ki vastārā?"
+      telugu_relation: structural_parallel
+      hindi_hint: "Koramangala āoge?"
+      why_it_works: "bartīrā (will you come) swaps the b- root for hōg- (go), just like Telugu vastārā vs veḷtārā."
+
+  - id: w1_d2_nan_metro_hogbeku
+    week: 1
+    day: 2
+    topic: destination
+    situation: Stating destination
+    spoken_phonetic: "nān Metro station-ge hōgbēku"
+    spoken_kannada: "ನಾನ್ ಮೆಟ್ರೋ ಸ್ಟೇಷನ್‌ಗೆ ಹೋಗ್ಬೇಕು"
+    english_meaning: "I need to go to the Metro station"
+    literal_gloss: "I Metro station-to go-need"
+    production_prompt: "Tell a driver or passerby that you need to go to the Metro station."
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "nēnu Metro station-ki veḷḷāli"
+      telugu_relation: structural_parallel
+      hindi_hint: "mujhe Metro station jānā hai"
+      why_it_works: "Attach -bēku directly to the verb stem (hōg-bēku) to mean 'need to / must', replacing Telugu -āli."
+
+  - id: w1_d2_hogalla
+    week: 1
+    day: 2
+    topic: destination
+    situation: Understanding a driver's refusal
+    spoken_phonetic: "illa sār, alli-ge hōgalla"
+    spoken_kannada: "ಇಲ್ಲ ಸಾರ್, ಅಲ್ಲಿಗೆ ಹೋಗಲ್ಲ"
+    english_meaning: "No sir, I won't go there"
+    literal_gloss: "no sir, there-to go-not"
+    production_prompt: "Say 'No sir, I won't go there' (or recognize it when a driver refuses a trip)."
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "lēdu sār, akkaḍiki veḷḷanu"
+      telugu_relation: structural_parallel
+      hindi_hint: "nahīṁ sir, wahāṁ nahīṁ jāūṅgā"
+      why_it_works: "Verb stem + -alla is the universal colloquial negative in Bengaluru Kannada, replacing textbook -uvudilla."
+
+  # Day 3: Want / Don't Want / Have / Don't Know
+  - id: w1_d3_beku
+    week: 1
+    day: 3
+    topic: modals
+    situation: Expressing want or need
+    spoken_phonetic: "nanage ondu auto bēku"
+    spoken_kannada: "ನನಗೆ ಒಂದು ಆಟೋ ಬೇಕು"
+    english_meaning: "I need an auto"
+    literal_gloss: "to-me one auto want"
+    production_prompt: "Tell someone at your building gate that you need an auto."
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "nāku oka auto kāvali"
+      telugu_relation: false_friend
+      hindi_hint: "mujhe ek auto chāhiye"
+      why_it_works: "Identical dative grammar (nanage = nāku = mujhe), but the word bēku differs completely from Telugu kāvali."
+
+  - id: w1_d3_beda
+    week: 1
+    day: 3
+    topic: modals
+    situation: Refusing politely
+    spoken_phonetic: "bēḍa aṇṇa, thank you"
+    spoken_kannada: "ಬೇಡ ಅಣ್ಣ, ಥ್ಯಾಂಕ್ ಯೂ"
+    english_meaning: "No thanks, brother (I don't want it)"
+    literal_gloss: "don't-want brother, thank you"
+    production_prompt: "Politely turn down an auto driver or street vendor who is offering something you don't want."
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "vaddhu anna, thank you"
+      telugu_relation: distinct
+      hindi_hint: "nahīṁ chāhiye bhaiya"
+      why_it_works: "bēḍa is the exact negative twin of bēku, mapping straight to Telugu vaddhu."
+
+  - id: w1_d3_ide_illa
+    week: 1
+    day: 3
+    topic: modals
+    situation: Asking if something is available
+    spoken_phonetic: "change ideyā?"
+    spoken_kannada: "ಚೇಂಜ್ ಇದೆಯಾ?"
+    english_meaning: "Do you have change?"
+    literal_gloss: "change exists-Q?"
+    production_prompt: "Ask a driver or shopkeeper whether they have change."
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "change undā?"
+      telugu_relation: structural_parallel
+      hindi_hint: "chhuṭṭā hai kyā?"
+      why_it_works: "ide means 'exists/has' (Telugu undi); adding -yā turns any statement into a yes/no question (Telugu -ā)."
+
+  - id: w1_d3_nanage_gottilla
+    week: 1
+    day: 3
+    topic: modals
+    situation: Saying you don't know
+    spoken_phonetic: "nanage gottilla"
+    spoken_kannada: "ನನಗೆ ಗೊತ್ತಿಲ್ಲ"
+    english_meaning: "I don't know"
+    literal_gloss: "to-me knowledge-not"
+    production_prompt: "Tell someone politely that you don't know (e.g. a landmark or route)."
+    register: neutral_polite
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "nāku telīdu"
+      telugu_relation: structural_parallel
+      hindi_hint: "mujhe nahīṁ patā"
+      why_it_works: "Uses the same dative subject 'to-me' (nanage / nāku / mujhe) plus gottu + illa."
+
+  # Day 4: Live Driving Directions
+  - id: w1_d4_straight_hogi
+    week: 1
+    day: 4
+    topic: directions
+    situation: Guiding a driver straight
+    spoken_phonetic: "aṇṇa, straight hōgi"
+    spoken_kannada: "ಅಣ್ಣ, ಸ್ಟ್ರೇಟ್ ಹೋಗಿ"
+    english_meaning: "Brother, go straight"
+    literal_gloss: "brother, straight go"
+    production_prompt: "Tell your auto or cab driver to keep going straight."
+    production_cue: "Can also use sīdā hōgi"
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "anna, straight veḷḷandi"
+      telugu_relation: structural_parallel
+      hindi_hint: "bhaiya, sīdhā jāo"
+      why_it_works: "Polite imperative -i on verbs (hōg-i) works identically to Telugu -aṇḍi. Both 'straight hōgi' and 'sīdā hōgi' are normal in Bengaluru."
+
+  - id: w1_d4_right_togolli
+    week: 1
+    day: 4
+    topic: directions
+    situation: Guiding a right turn
+    spoken_phonetic: "illi right-ge togoḷḷi"
+    spoken_kannada: "ಇಲ್ಲಿ ರೈಟ್‌ಗೆ ತಗೊಳ್ಳಿ"
+    english_meaning: "Take a right here"
+    literal_gloss: "here right-to take"
+    production_prompt: "Tell the driver to turn right right here."
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "ikkaḍa right tīsukōṇḍi"
+      telugu_relation: structural_parallel
+      hindi_hint: "yahāṁ right le lo"
+      why_it_works: "English 'right/left' + -ge + togoḷḷi (take) is universal Bengaluru street speech, matching Telugu tīsukōṇḍi."
+
+  - id: w1_d4_left_togolli
+    week: 1
+    day: 4
+    topic: directions
+    situation: Guiding a left turn
+    spoken_phonetic: "munde left-ge togoḷḷi"
+    spoken_kannada: "ಮುಂದೆ ಲೆಫ್ಟ್‌ಗೆ ತಗೊಳ್ಳಿ"
+    english_meaning: "Take a left ahead"
+    literal_gloss: "ahead left-to take"
+    production_prompt: "Tell the driver to take a left just ahead."
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "mundu left tīsukōṇḍi"
+      telugu_relation: cognate
+      hindi_hint: "āge left le lo"
+      why_it_works: "munde (ahead) and Telugu mundu are direct Dravidian cognates."
+
+  - id: w1_d4_hinde_banni
+    week: 1
+    day: 4
+    topic: directions
+    situation: Driver overshot your turn
+    spoken_phonetic: "swalpa hinde banni"
+    spoken_kannada: "ಸ್ವಲ್ಪ ಹಿಂದೆ ಬನ್ನಿ"
+    english_meaning: "Come back a little / reverse a bit"
+    literal_gloss: "a-little behind come"
+    production_prompt: "Your cab passed the gate. Ask the driver to back up a little."
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "konchem venakki rāṇḍi"
+      telugu_relation: structural_parallel
+      hindi_hint: "thoḍā pīchhe āo"
+      why_it_works: "swalpa = a little (like konchem / thoḍā); hinde = behind; banni = please come (polite irregular imperative of baru)."
+
+  - id: w1_d4_illi_nilsi
+    week: 1
+    day: 4
+    topic: directions
+    situation: Stopping the vehicle
+    spoken_phonetic: "illi nil'si aṇṇa"
+    spoken_kannada: "ಇಲ್ಲಿ ನಿಲ್ಸಿ ಅಣ್ಣ"
+    english_meaning: "Stop here, brother"
+    literal_gloss: "here stop brother"
+    production_prompt: "Tell the driver to stop right here."
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "ikkaḍa āpaṇḍi anna"
+      telugu_relation: structural_parallel
+      hindi_hint: "yahāṁ roko bhaiya"
+      why_it_works: "Textbooks write 'nillisi', but every Bengaluru driver says and expects the contracted two-syllable nil'si."
+
+  # Day 5: Micro-stops, Landmarks & Asking Where
+  - id: w1_d5_ondu_nimisha
+    week: 1
+    day: 5
+    topic: stops
+    situation: Asking for a brief pause
+    spoken_phonetic: "ondu nimisha illi nil'si"
+    spoken_kannada: "ಒಂದು ನಿಮಿಷ ಇಲ್ಲಿ ನಿಲ್ಸಿ"
+    english_meaning: "Stop here for one minute"
+    literal_gloss: "one minute here stop"
+    production_prompt: "Ask a driver to pause here for one minute (e.g. to grab something)."
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "oka nimisham ikkaḍa āpaṇḍi"
+      telugu_relation: cognate
+      hindi_hint: "ek minute yahāṁ roko"
+      why_it_works: "ondu (one) + nimisha (minute, Sanskrit loan shared with Telugu nimisham and Hindi) is a daily chunk."
+
+  - id: w1_d5_wait_madi
+    week: 1
+    day: 5
+    topic: stops
+    situation: Asking driver or rider to wait
+    spoken_phonetic: "swalpa wait māḍi, bartīni"
+    spoken_kannada: "ಸ್ವಲ್ಪ ವೇಟ್ ಮಾಡಿ, ಬರ್ತೀನಿ"
+    english_meaning: "Wait a bit, I'm coming"
+    literal_gloss: "a-little wait do, come-I"
+    production_prompt: "Tell a cab driver or delivery rider on the phone: 'Wait a little, I'm coming down.'"
+    register: polite_casual
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "konchem wait cheyyaṇḍi, vastunnānu"
+      telugu_relation: structural_parallel
+      hindi_hint: "thoḍā wait karo, ā rahā hūṁ"
+      why_it_works: "English verb + māḍi (do) works identically to Telugu English-verb + cheyyaṇḍi. bartīni covers 'I'm coming right now'."
+
+  - id: w1_d5_gate_hatra
+    week: 1
+    day: 5
+    topic: stops
+    situation: Pinpointing exact drop-off
+    spoken_phonetic: "ā gate hatra nil'si"
+    spoken_kannada: "ಆ ಗೇಟ್ ಹತ್ರ ನಿಲ್ಸಿ"
+    english_meaning: "Stop near that gate"
+    literal_gloss: "that gate near stop"
+    production_prompt: "Point ahead and tell the driver to stop near that gate."
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "ā gate daggara āpaṇḍi"
+      telugu_relation: structural_parallel
+      hindi_hint: "us gate ke pās roko"
+      why_it_works: "hatra (contracted from hattira, near) sits right after the landmark, just like Telugu daggara."
+
+  - id: w1_d5_ellide
+    week: 1
+    day: 5
+    topic: landmarks
+    situation: Asking location
+    spoken_phonetic: "Metro station ellide?"
+    spoken_kannada: "ಮೆಟ್ರೋ ಸ್ಟೇಷನ್ ಎಲ್ಲಿದೆ?"
+    english_meaning: "Where is the Metro station?"
+    literal_gloss: "Metro station where-is?"
+    production_prompt: "Ask someone on the street where the Metro station is."
+    register: neutral_polite
+    audio_voice: male
+    transfer:
+      telugu_phonetic: "Metro station ekkaḍa undi?"
+      telugu_relation: structural_parallel
+      hindi_hint: "Metro station kahāṁ hai?"
+      why_it_works: "elli (where) + ide (is) fuses cleanly into ellide."
+
+  - id: w1_d5_alli_ilisi
+    week: 1
+    day: 5
+    topic: stops
+    situation: Asking to be dropped off
+    spoken_phonetic: "alli bēḍa, illi iḷisi"
+    spoken_kannada: "ಅಲ್ಲಿ ಬೇಡ, ಇಲ್ಲಿ ಇಳಿಸಿ"
+    english_meaning: "Not there, drop me here"
+    literal_gloss: "there don't-want, here get-down-make"
+    production_prompt: "The driver is pulling past your spot. Say: 'Not there, drop me here.'"
+    register: polite_casual
+    audio_voice: female
+    transfer:
+      telugu_phonetic: "akkaḍa vaddhu, ikkaḍa dinchaṇḍi"
+      telugu_relation: structural_parallel
+      hindi_hint: "wahāṁ nahīṁ, yahāṁ utār do"
+      why_it_works: "alli/illi mirror Telugu akkaḍa/ikkaḍa; iḷisi is specifically 'let me get down / drop me'."
+
+clozes:
+  - id: w1_cloze_dest_ge
+    week: 1
+    day: 2
+    topic: destination
+    grammar_pattern: "Destination marker -ge"
+    prompt_context: "Ask the auto driver if he will go to Whitefield."
+    sentence_with_blank: "aṇṇa, Whitefield-___ hōgtīrā?"
+    target_phonetic: "ge"
+    full_spoken_phonetic: "aṇṇa, Whitefield-ge hōgtīrā?"
+    full_spoken_kannada: "ಅಣ್ಣ, ವೈಟ್‌ಫೀಲ್ಡ್‌ಗೆ ಹೋಗ್ತೀರಾ?"
+    english_meaning: "Brother, will you go to Whitefield?"
+    contrast_hint: "Use -ge ('to') on place names, matching Telugu -ki (not -nundi 'from')."
+    transfer:
+      telugu_phonetic: "anna, Whitefield-ki veḷtārā?"
+      telugu_relation: structural_parallel
+      why_it_works: "Kannada -ge marks destination just like Telugu -ki."
+    audio_voice: male
+
+  - id: w1_cloze_hogtira_bartira
+    week: 1
+    day: 2
+    topic: destination
+    grammar_pattern: "Question suffix -tīrā (will you...)"
+    prompt_context: "Ask an auto driver if he will come to Indiranagar."
+    sentence_with_blank: "Indiranagar-ge ___?"
+    target_phonetic: "bartīrā"
+    full_spoken_phonetic: "Indiranagar-ge bartīrā?"
+    full_spoken_kannada: "ಇಂದಿರಾನಗರಕ್ಕೆ ಬರ್ತೀರಾ?"
+    english_meaning: "Will you come to Indiranagar?"
+    contrast_hint: "bartīrā = will you come? (from baru) vs hōgtīrā = will you go? (from hōgu)."
+    transfer:
+      telugu_phonetic: "Indiranagar-ki vastārā?"
+      telugu_relation: structural_parallel
+      why_it_works: "-tīrā attaches to verb stems just like Telugu -tārā."
+    audio_voice: female
+
+  - id: w1_cloze_beku_beda
+    week: 1
+    day: 3
+    topic: modals
+    grammar_pattern: "bēku (want) vs bēḍa (don't want)"
+    prompt_context: "Refuse a cab offer politely: 'No thanks, I don't want it.'"
+    sentence_with_blank: "___ aṇṇa, thank you"
+    target_phonetic: "bēḍa"
+    full_spoken_phonetic: "bēḍa aṇṇa, thank you"
+    full_spoken_kannada: "ಬೇಡ ಅಣ್ಣ, ಥ್ಯಾಂಕ್ ಯೂ"
+    english_meaning: "No thanks, brother"
+    contrast_hint: "bēḍa (don't want, Telugu vaddhu) vs bēku (want, Telugu kāvali)."
+    transfer:
+      telugu_phonetic: "vaddhu anna"
+      telugu_relation: distinct
+      why_it_works: "Opposite polarity pair sharing the bē- stem."
+    audio_voice: male
+
+  - id: w1_cloze_hogbeku
+    week: 1
+    day: 2
+    topic: destination
+    grammar_pattern: "Verb stem + -bēku (need to)"
+    prompt_context: "Say you need to go to the airport."
+    sentence_with_blank: "nān airport-ge ___"
+    target_phonetic: "hōgbēku"
+    full_spoken_phonetic: "nān airport-ge hōgbēku"
+    full_spoken_kannada: "ನಾನ್ ಏರ್‌ಪೋರ್ಟ್‌ಗೆ ಹೋಗ್ಬೇಕು"
+    english_meaning: "I need to go to the airport"
+    contrast_hint: "Attach -bēku directly to hōg- (go) without any extra vowel."
+    transfer:
+      telugu_phonetic: "nēnu airport-ki veḷḷāli"
+      telugu_relation: structural_parallel
+      why_it_works: "Verb + -bēku expresses obligation/need, parallel to Telugu -āli."
+    audio_voice: female
+
+  - id: w1_cloze_ideya
+    week: 1
+    day: 3
+    topic: modals
+    grammar_pattern: "Existence question ideyā?"
+    prompt_context: "Ask if there is a shortcut or way through."
+    sentence_with_blank: "auto ___?"
+    target_phonetic: "ideyā"
+    full_spoken_phonetic: "auto ideyā?"
+    full_spoken_kannada: "ಆಟೋ ಇದೆಯಾ?"
+    english_meaning: "Is an auto available?"
+    contrast_hint: "ide (there is) + -yā (question) -> ideyā (is there?)."
+    transfer:
+      telugu_phonetic: "auto undā?"
+      telugu_relation: structural_parallel
+      why_it_works: "Yes/no -yā on vowel-final words mirrors Telugu -ā."
+    audio_voice: male
+
+  - id: w1_cloze_right_togolli
+    week: 1
+    day: 4
+    topic: directions
+    grammar_pattern: "Polite imperative togoḷḷi"
+    prompt_context: "Tell the driver to take a right here."
+    sentence_with_blank: "illi right-ge ___"
+    target_phonetic: "togoḷḷi"
+    full_spoken_phonetic: "illi right-ge togoḷḷi"
+    full_spoken_kannada: "ಇಲ್ಲಿ ರೈಟ್‌ಗೆ ತಗೊಳ್ಳಿ"
+    english_meaning: "Take a right here"
+    contrast_hint: "togoḷḷi = please take (turn), vs hōgi = please go."
+    transfer:
+      telugu_phonetic: "ikkaḍa right tīsukōṇḍi"
+      telugu_relation: structural_parallel
+      why_it_works: "Polite -i ending matches Telugu -aṇḍi."
+    audio_voice: female
+
+  - id: w1_cloze_illi_alli
+    week: 1
+    day: 4
+    topic: directions
+    grammar_pattern: "Deictic pair illi (here) vs alli (there)"
+    prompt_context: "Stop right HERE, not further down."
+    sentence_with_blank: "___ nil'si aṇṇa"
+    target_phonetic: "illi"
+    full_spoken_phonetic: "illi nil'si aṇṇa"
+    full_spoken_kannada: "ಇಲ್ಲಿ ನಿಲ್ಸಿ ಅಣ್ಣ"
+    english_meaning: "Stop here, brother"
+    contrast_hint: "i- words point near (illi = here, idu = this); a- words point far (alli = there, adu = that)."
+    transfer:
+      telugu_phonetic: "ikkaḍa āpaṇḍi anna"
+      telugu_relation: structural_parallel
+      hindi_hint: "yahāṁ vs wahāṁ"
+      why_it_works: "Same Dravidian i- (near) vs a- (far) vowel symmetry as Telugu ikkaḍa/akkaḍa."
+    audio_voice: male
+
+  - id: w1_cloze_ellide
+    week: 1
+    day: 5
+    topic: landmarks
+    grammar_pattern: "Question word + ide fusion"
+    prompt_context: "Ask where the bus stop is."
+    sentence_with_blank: "bus stop ___?"
+    target_phonetic: "ellide"
+    full_spoken_phonetic: "bus stop ellide?"
+    full_spoken_kannada: "ಬಸ್ ಸ್ಟಾಪ್ ಎಲ್ಲಿದೆ?"
+    english_meaning: "Where is the bus stop?"
+    contrast_hint: "elli (where) + ide (is) -> ellide (where is?)."
+    transfer:
+      telugu_phonetic: "bus stop ekkaḍa undi?"
+      telugu_relation: structural_parallel
+      why_it_works: "e- marks question words in Kannada (elli = where, eṣṭu = how much), just like Telugu e- (ekkaḍa, enta)."
+    audio_voice: female
+
+contrasts:
+  - id: w1_contrast_beku_kavali
+    week: 1
+    day: 3
+    topic: modals
+    contrast_type: telugu_false_friend
+    prompt: "Express 'I want / I need' in Kannada (do NOT slip into Telugu)."
+    trap_or_source: "Telugu: kāvali"
+    target_phonetic: "bēku"
+    target_kannada: "ಬೇಕು"
+    example_spoken_phonetic: "nanage ondu auto bēku"
+    example_spoken_kannada: "ನನಗೆ ಒಂದು ಆಟೋ ಬೇಕು"
+    example_english: "I need an auto"
+    explanation: "Telugu speakers often freeze looking for a cognate of kāvali. Kannada uses bēku (positive) and bēḍa (negative)."
+    audio_voice: male
+
+  - id: w1_contrast_beda_vaddhu
+    week: 1
+    day: 3
+    topic: modals
+    contrast_type: telugu_false_friend
+    prompt: "Express 'I don't want it / No thanks' in Kannada."
+    trap_or_source: "Telugu: vaddhu"
+    target_phonetic: "bēḍa"
+    target_kannada: "ಬೇಡ"
+    example_spoken_phonetic: "bēḍa aṇṇa, thank you"
+    example_spoken_kannada: "ಬೇಡ ಅಣ್ಣ, ಥ್ಯಾಂಕ್ ಯೂ"
+    example_english: "No thanks, brother"
+    explanation: "Swap Telugu vaddhu directly with bēḍa (retroflex ḍ). Note the long ē vowel."
+    audio_voice: female
+
+  - id: w1_contrast_hogtira_literary
+    week: 1
+    day: 2
+    topic: destination
+    contrast_type: literary_vs_bengaluru
+    prompt: "Convert textbook Kannada 'Will you go?' into natural Bengaluru street speech."
+    trap_or_source: "Literary: hōguttīrā"
+    target_phonetic: "hōgtīrā"
+    target_kannada: "ಹೋಗ್ತೀರಾ"
+    example_spoken_phonetic: "Indiranagar-ge hōgtīrā?"
+    example_spoken_kannada: "ಇಂದಿರಾನಗರಕ್ಕೆ ಹೋಗ್ತೀರಾ?"
+    example_english: "Will you go to Indiranagar?"
+    explanation: "Textbooks keep -utt- in the middle. Bengaluru speech drops the -u- and single-t, leaving a crisp -tīrā."
+    audio_voice: male
+
+  - id: w1_contrast_nilsi_literary
+    week: 1
+    day: 4
+    topic: directions
+    contrast_type: literary_vs_bengaluru
+    prompt: "Convert formal 'nillisi' (please stop) into natural Bengaluru street speech."
+    trap_or_source: "Formal: nillisi"
+    target_phonetic: "nil'si"
+    target_kannada: "ನಿಲ್ಸಿ"
+    example_spoken_phonetic: "illi nil'si aṇṇa"
+    example_spoken_kannada: "ಇಲ್ಲಿ ನಿಲ್ಸಿ ಅಣ್ಣ"
+    example_english: "Stop here, brother"
+    explanation: "Dropping the middle -i- turns 3 syllables (nil-li-si) into a punchy 2 syllables (nil'si) that drivers instantly understand."
+    audio_voice: female
+
+  - id: w1_contrast_gottilla_telidu
+    week: 1
+    day: 3
+    topic: modals
+    contrast_type: telugu_false_friend
+    prompt: "Say 'I don't know' in Kannada."
+    trap_or_source: "Telugu: nāku telīdu"
+    target_phonetic: "nanage gottilla"
+    target_kannada: "ನನಗೆ ಗೊತ್ತಿಲ್ಲ"
+    example_spoken_phonetic: "sorry aṇṇa, nanage gottilla"
+    example_spoken_kannada: "ಸಾರಿ ಅಣ್ಣ, ನನಗೆ ಗೊತ್ತಿಲ್ಲ"
+    example_english: "Sorry brother, I don't know"
+    explanation: "gottu = known (like Hindi/Marathi patā), and gottu + illa = gottilla."
+    audio_voice: male
+
+  - id: w1_contrast_banni_hoganna
+    week: 1
+    day: 4
+    topic: directions
+    contrast_type: minimal_pair_sound
+    prompt: "Ask someone politely to 'come' (watch the double -nn-)."
+    trap_or_source: "Single -n- (bani) sounds non-native"
+    target_phonetic: "banni"
+    target_kannada: "ಬನ್ನಿ"
+    example_spoken_phonetic: "swalpa hinde banni"
+    example_spoken_kannada: "ಸ್ವಲ್ಪ ಹಿಂದೆ ಬನ್ನಿ"
+    example_english: "Come back a little"
+    explanation: "Hold the doubled -nn- briefly before the -i. Compare hōgi (go) vs banni (come)."
+    audio_voice: female
+
+street_missions:
+  - id: w1_mission_hail_auto
+    week: 1
+    title: Hail an auto or confirm a cab destination
+    setting: Roadside auto stand or your apartment gate
+    duration_sec: 45
+    goal: "Confirm your destination in colloquial Kannada before stepping in, without switching to English."
+    opening_lines:
+      - spoken_phonetic: "aṇṇa, [Destination]-ge hōgtīrā?"
+        english: "Brother, will you go to [Destination]?"
+      - spoken_phonetic: "nān [Landmark]-ge hōgbēku, bartīrā?"
+        english: "I need to go to [Landmark], will you come?"
+    likely_local_replies:
+      - spoken_phonetic: "banni sār, kūtkōḷi"
+        meaning: "Come sir, sit down"
+        your_response_phonetic: "sari aṇṇa"
+        your_response_english: "Okay brother"
+      - spoken_phonetic: "illa sār, alli-ge hōgalla"
+        meaning: "No sir, I won't go there"
+        your_response_phonetic: "paravāgilla aṇṇa"
+        your_response_english: "No problem brother"
+      - spoken_phonetic: "eṣṭu koḍtīrā?"
+        meaning: "How much will you give?"
+        your_response_phonetic: "meter hāki aṇṇa"
+        your_response_english: "Put the meter on, brother"
+    recovery_phrase: "swalpa nidāna hēḷi, nān Kannada kalītā idīni"
+    noticing_prompt: "Write down one exact word or short phrase the driver used (for example kūtkōḷi 'sit' or yāva kaḍe 'which side') in logs/noticing.yaml."
+
+  - id: w1_mission_live_directions
+    week: 1
+    title: Guide the final 500 meters of a ride in Kannada
+    setting: Last two turns before your home, office, or Metro drop-off
+    duration_sec: 60
+    goal: "Direct a cab or auto driver all the way to your exact stopping point using zero English directions except right/left/gate."
+    opening_lines:
+      - spoken_phonetic: "aṇṇa, munde left-ge togoḷḷi"
+        english: "Brother, take a left ahead"
+      - spoken_phonetic: "illi straight hōgi, ā gate hatra nil'si"
+        english: "Go straight here, stop near that gate"
+    likely_local_replies:
+      - spoken_phonetic: "illi nil'slā?"
+        meaning: "Shall I stop here?"
+        your_response_phonetic: "alli bēḍa, swalpa munde nil'si"
+        your_response_english: "Not there, stop a little ahead"
+      - spoken_phonetic: "yāva gate?"
+        meaning: "Which gate?"
+        your_response_phonetic: "ā right-ge ideyallā, ā gate"
+        your_response_english: "That one on the right, that gate"
+    recovery_phrase: "swalpa nidāna hēḷi, nān Kannada kalītā idīni"
+    noticing_prompt: "Note what phrase the driver used to ask 'here?' or 'which side?' and add it to logs/noticing.yaml if new."
+
+  - id: w1_mission_ask_landmark
+    week: 1
+    title: Ask a shopkeeper or security guard where a nearby spot is
+    setting: Sidewalk, chai stall, or Metro exit
+    duration_sec: 30
+    goal: "Ask for a nearby landmark and acknowledge the answer naturally."
+    opening_lines:
+      - spoken_phonetic: "aṇṇa, Metro station ellide?"
+        english: "Brother, where is the Metro station?"
+    likely_local_replies:
+      - spoken_phonetic: "straight hōgi, right-ge ide"
+        meaning: "Go straight, it's on the right"
+        your_response_phonetic: "sari aṇṇa, thank you"
+        your_response_english: "Okay brother, thank you"
+      - spoken_phonetic: "nanage gottilla sār"
+        meaning: "I don't know sir"
+        your_response_phonetic: "paravāgilla aṇṇa"
+        your_response_english: "No problem brother"
+    recovery_phrase: "swalpa nidāna hēḷi, nān Kannada kalītā idīni"
+    noticing_prompt: "Listen for how locals combine distance + direction (e.g. 'swalpa munde'). Log any new chunk."
+
+partner_drills:
+  - id: w1_drill_blind_navigator
+    week: 1
+    title: Blind auto-navigator role-play (information gap)
+    format: info_gap_roleplay
+    duration_min: 10
+    learner_brief: "Pick a real route near your home (5 turns). You are the passenger; your partner has no map and only turns when you instruct them in Kannada. Intentionally fix one 'overshoot' using hinde banni."
+    partner_brief: "Play a busy Bengaluru auto driver. Ask 'ellige hōgbēku?' first, follow only the Kannada directions given, and deliberately overshoot one turn by 20 meters so the learner has to correct you."
+    recast_rules:
+      - "Stay in colloquial Bengaluru Kannada the entire 10 minutes unless safety/clarity breaks completely."
+      - "Never lecture grammar or say 'that's wrong'. Instead, recast naturally: repeat the learner's intended sentence in natural Kannada and wait for them to repeat it once."
+      - "Speak at 80% natural street speed first, slowing only if the learner uses their recovery phrase."
+    target_phrases:
+      - "Indiranagar-ge hōgtīrā?"
+      - "straight hōgi"
+      - "right-ge togoḷḷi"
+      - "swalpa hinde banni"
+      - "ā gate hatra nil'si"
+    debrief_questions:
+      - "Which single turn or correction made you hesitate or reach for Telugu?"
+      - "What new colloquial phrase did your partner naturally use in their recasts?"
+
+  - id: w1_drill_fluency_route
+    week: 1
+    title: 60 / 45 / 30 second route fluency sprint
+    format: fluency_60_45_30
+    duration_min: 6
+    learner_brief: "Using ONLY Week 1 phrases you already know (zero new words), explain how to get from the main road to your apartment gate in 60 seconds. Repeat the exact same directions in 45 seconds, then in 30 seconds."
+    partner_brief: "Time the three rounds (60s, 45s, 30s) without interrupting to correct minor slips. Give one quick recast after round 1 only if a phrase was blocked."
+    recast_rules:
+      - "Do not interrupt during timed rounds; fluency requires uninterrupted retrieval speed."
+      - "After all three rounds, share at most two natural Bengaluru phrasings."
+    target_phrases:
+      - "sīdā hōgi"
+      - "left-ge togoḷḷi"
+      - "munde right-ge togoḷḷi"
+      - "ā gate hatra nil'si"
+    debrief_questions:
+      - "Did the 30-second round feel noticeably faster and smoother than the 60-second round?"
