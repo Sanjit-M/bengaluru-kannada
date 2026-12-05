@@ -13,6 +13,7 @@ from kannada_srs.anki_connect import AnkiConnectError, push_to_anki
 from kannada_srs.audio import AudioProvider, build_audio_cache, collect_audio_specs
 from kannada_srs.mission_renderer import write_missions
 from kannada_srs.models import NoticingLog
+from kannada_srs.obsidian_exporter import export_obsidian_vault
 from kannada_srs.validator import export_json_schemas, load_all_weeks, load_noticing_log, validate_curriculum
 
 app = typer.Typer(help="Bengaluru Kannada SLA curriculum validator, audio builder, and Anki compiler.")
@@ -117,6 +118,21 @@ def render_missions(root: Path = typer.Option(Path("."), help="Repository root p
     written = write_missions(weeks, output_dir=missions_dir)
     for path in written:
         console.print(f"Wrote {path}")
+
+
+@app.command("export-obsidian")
+def export_obsidian_cmd(
+    vault: Path = typer.Option(..., help="Path to your Obsidian vault directory"),
+    folder: str = typer.Option("Bengaluru Kannada", help="Subfolder inside the Obsidian vault"),
+    root: Path = typer.Option(Path("."), help="Repository root path"),
+) -> None:
+    """Export curriculum lessons, guides, and mission checklists into an Obsidian vault."""
+    _load_and_check(root)
+    result = export_obsidian_vault(root, vault_path=vault, folder_name=folder)
+    console.print(
+        f"[green]Obsidian export complete.[/green] Written: {len(result['written'])}, "
+        f"Preserved: {len(result['preserved'])} ({vault / folder})"
+    )
 
 
 @app.command("push-anki")

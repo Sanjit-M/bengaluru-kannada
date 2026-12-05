@@ -26,6 +26,9 @@ uv run kannada-srs build-deck
 
 # 5. Render weekly street missions and partner drills
 uv run kannada-srs render-missions
+
+# 6. Export readable lessons and checklists to your Obsidian vault
+uv run kannada-srs export-obsidian --vault /Users/nebulo/Obsidian
 ```
 
 Import `dist/bengaluru_kannada.apkg` into Anki Desktop (`/Applications/Anki.app` on macOS) or AnkiMobile/AnkiDroid, enable FSRS at `0.90` desired retention (`docs/anki_setup.md`), and follow `docs/daily_protocol.md`.
