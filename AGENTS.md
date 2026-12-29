@@ -7,19 +7,18 @@ Project instructions for any thread working on spoken Bengaluru Kannada study, r
 - **Languages:** Fluent in English and Hindi; conversational spoken Telugu only.
 - **Script rule:** Does NOT read Telugu script. Never output Telugu script (`\u0C00-\u0C7F`) anywhere in notes, cards, YAML, Obsidian exports, or chat replies. Keep all Telugu bridges romanized.
 - **Target register:** Strictly colloquial spoken Bengaluru Kannada (`ಆಡುಮಾತು`), never formal or literary textbook Kannada (avoid `hōguttēne`, `āguvudilla`, `bēkāgide`, etc.).
-- **Location & budget:** Lives in Bengaluru. Daily study budget is tracked in `progress.yaml` (currently Side-Quest Mode: 5 to 8 minutes/day; scalable to 15 to 20 minutes).
+- **Location & budget:** Lives in Bengaluru. Daily study budget, mode, and active week/day are tracked in `progress.yaml`.
 
 ## Study platform
 
-- **Primary SRS:** Anki Desktop on macOS (`/Applications/Anki.app`, profile `User 1`).
-  - FSRS is enabled globally (settings tracked in `progress.yaml`; currently `Bengaluru Kannada Spoken` preset, `0.90` desired retention, `4` new cards/day in Side-Quest Mode).
+- **Primary SRS:** Anki Desktop on macOS (`/Applications/Anki.app`, profile `User 1`) with FSRS enabled globally (preset, target retention, and daily new-card cap tracked in `progress.yaml`).
 - **Mobile:** iOS AnkiMobile is not used. Optional free AnkiWeb (`ankiweb.net`) sync is only for cloud backup or browser reviews in mobile Safari if ever desired.
 
 ## Canonical paths
 
 - **Repo (single source of truth):** `/Users/nebulo/Workspace/bengaluru-kannada`
 - **Progress & baseline state:** `/Users/nebulo/Workspace/bengaluru-kannada/progress.yaml` (always read this first in any study, baseline, roleplay, mining, or curriculum thread)
-- **Curriculum:** `curriculum/week01_auto_directions.yaml`, `curriculum/week02_fares_negotiation.yaml`, `curriculum/phonology_guide.md`, `curriculum/roadmap_weeks03_06.md`
+- **Curriculum:** `curriculum/` (authored week YAMLs, phonology guide, and roadmap; see `progress.yaml` for active/authored weeks)
 - **Field noticing log source:** `logs/noticing.yaml`
 - **Obsidian handbook:** `/Users/nebulo/Obsidian/Bengaluru Kannada` (`Field Noticing Log.md` is preserved across exports)
 - **Local Anki SQLite (read-only inspection only unless asked):** `~/Library/Application Support/Anki2/User 1/collection.anki2`
