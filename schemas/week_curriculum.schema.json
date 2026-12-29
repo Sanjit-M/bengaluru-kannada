@@ -207,6 +207,108 @@
       "title": "ContrastItem",
       "type": "object"
     },
+    "DayLesson": {
+      "additionalProperties": false,
+      "description": "Guided daily micro-lesson anchoring phrases, dialogue, and solo practice.",
+      "properties": {
+        "day": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Day",
+          "type": "integer"
+        },
+        "title": {
+          "maxLength": 80,
+          "minLength": 3,
+          "title": "Title",
+          "type": "string"
+        },
+        "estimated_min": {
+          "default": 3,
+          "maximum": 10,
+          "minimum": 2,
+          "title": "Estimated Min",
+          "type": "integer"
+        },
+        "core_unlock": {
+          "minLength": 10,
+          "title": "Core Unlock",
+          "type": "string"
+        },
+        "dialogue_context": {
+          "minLength": 5,
+          "title": "Dialogue Context",
+          "type": "string"
+        },
+        "mini_dialogue": {
+          "items": {
+            "$ref": "#/$defs/DialogueTurn"
+          },
+          "minItems": 2,
+          "title": "Mini Dialogue",
+          "type": "array"
+        },
+        "quick_check": {
+          "items": {
+            "$ref": "#/$defs/QuickCheckPrompt"
+          },
+          "minItems": 2,
+          "title": "Quick Check",
+          "type": "array"
+        },
+        "solo_desk_rep": {
+          "minLength": 10,
+          "title": "Solo Desk Rep",
+          "type": "string"
+        },
+        "optional_street_rep": {
+          "minLength": 10,
+          "title": "Optional Street Rep",
+          "type": "string"
+        }
+      },
+      "required": [
+        "day",
+        "title",
+        "core_unlock",
+        "dialogue_context",
+        "mini_dialogue",
+        "quick_check",
+        "solo_desk_rep",
+        "optional_street_rep"
+      ],
+      "title": "DayLesson",
+      "type": "object"
+    },
+    "DialogueTurn": {
+      "additionalProperties": false,
+      "description": "Single turn inside a daily Bengaluru mini-dialogue.",
+      "properties": {
+        "speaker": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Speaker",
+          "type": "string"
+        },
+        "spoken_phonetic": {
+          "minLength": 2,
+          "title": "Spoken Phonetic",
+          "type": "string"
+        },
+        "english": {
+          "minLength": 2,
+          "title": "English",
+          "type": "string"
+        }
+      },
+      "required": [
+        "speaker",
+        "spoken_phonetic",
+        "english"
+      ],
+      "title": "DialogueTurn",
+      "type": "object"
+    },
     "LocalReply": {
       "additionalProperties": false,
       "description": "Fast colloquial reply a local speaker is likely to give back.",
@@ -485,6 +587,40 @@
       "title": "PhraseItem",
       "type": "object"
     },
+    "QuickCheckPrompt": {
+      "additionalProperties": false,
+      "description": "Active English-to-Kannada speak-aloud self-check prompt.",
+      "properties": {
+        "prompt_english": {
+          "minLength": 3,
+          "title": "Prompt English",
+          "type": "string"
+        },
+        "answer_phonetic": {
+          "minLength": 2,
+          "title": "Answer Phonetic",
+          "type": "string"
+        },
+        "hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hint"
+        }
+      },
+      "required": [
+        "prompt_english",
+        "answer_phonetic"
+      ],
+      "title": "QuickCheckPrompt",
+      "type": "object"
+    },
     "StreetMission": {
       "additionalProperties": false,
       "description": "Task-Based Language Teaching (TBLT) micro-mission in real Bengaluru settings.",
@@ -646,6 +782,13 @@
       },
       "minItems": 2,
       "title": "Learning Objectives",
+      "type": "array"
+    },
+    "lessons": {
+      "items": {
+        "$ref": "#/$defs/DayLesson"
+      },
+      "title": "Lessons",
       "type": "array"
     },
     "phrases": {

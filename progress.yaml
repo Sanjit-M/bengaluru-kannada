@@ -1,0 +1,50 @@
+learner:
+  english: fluent
+  hindi: fluent
+  telugu: conversational_spoken_only
+  telugu_script: false
+  kannada_script: passive_secondary
+  location: Bengaluru
+  daily_budget_minutes: "5-8"
+  study_mode: side_quest
+
+platform:
+  primary_srs: mac_desktop_anki
+  anki_app: /Applications/Anki.app
+  anki_profile: User 1
+  anki_preset: Bengaluru Kannada Spoken
+  fsrs_desired_retention: 0.90
+  daily_new_cards: 4
+  ios_anki_mobile: false
+  ankiweb_browser_fallback: optional
+  repo_root: /Users/nebulo/Workspace/bengaluru-kannada
+  obsidian_folder: /Users/nebulo/Obsidian/Bengaluru Kannada
+
+baseline:
+  completed: false
+  assessed_at: null
+  notes: "Not assessed yet; pre-Day 1. Configured in Side-Quest Mode (5-8 min/day, 4 new cards/day) while prioritizing programming; start at L01."
+  subskills:
+    phonology_and_diacritics: null
+    politeness_and_attention: null
+    autos_and_directions: null
+    fares_numbers_and_upi: null
+    telugu_false_friends: null
+    spoken_verb_endings: null
+    darshini_shops_delivery: null
+    past_tense_and_time: null
+  known_phrases: []
+  trouble_spots: []
+
+current:
+  phase: pre_day_1
+  week: 1
+  day: 0
+  weeks_authored: [1, 2]
+  weeks_planned: [3, 4, 5, 6]
+  anki_reviews_total: 0
+  completed_missions: []
+  completed_partner_drills: []
+  field_mined_count: 0
+
+sessions: []

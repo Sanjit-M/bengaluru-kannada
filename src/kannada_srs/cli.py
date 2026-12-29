@@ -183,5 +183,6 @@ def stats(root: Path = typer.Option(Path("."), help="Repository root path")) -> 
     console.print(table)
     console.print(
         f"Total compiled cards: {len(specs)} (including {len(noticing_log.entries) * 2} field-mined cards). "
-        "At 7 new cards/day with FSRS 0.90 retention, steady-state daily reviews average ~40-55 cards (~10-12 min)."
+        "Side-Quest Mode (4 new cards/day, FSRS 0.90): ~20-25 steady-state daily reviews (~5-7 min). "
+        "Standard Mode (7 new cards/day): ~40-55 daily reviews (~10-12 min)."
     )

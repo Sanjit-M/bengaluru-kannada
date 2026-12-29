@@ -1,11 +1,11 @@
 # Anki setup and FSRS configuration
 
-Anki Desktop (`26.09.5`) is installed at `/Applications/Anki.app`. Follow these steps once to configure FSRS properly and sync between your Mac and phone.
+Anki Desktop (`26.09.5`) is installed at `/Applications/Anki.app` and serves as your primary study environment. Follow these steps if you ever want optional cloud backup or browser fallback.
 
-## 1. Create an AnkiWeb account and install mobile Anki
+## 1. Optional AnkiWeb backup and browser fallback
 
-1. Create a free account at [ankiweb.net](https://ankiweb.net).
-2. Install Anki on your phone (AnkiDroid on Android, or AnkiMobile on iOS) and sign into the same AnkiWeb account.
+1. Because iOS AnkiMobile is not used, Mac Desktop (`/Applications/Anki.app`) handles all daily Anki reviews and FSRS scheduling.
+2. If you want free cloud backup or occasional reviews from mobile Safari, create a free account at [ankiweb.net](https://ankiweb.net).
 3. Open Anki Desktop on your Mac (`/Applications/Anki.app`), sign into AnkiWeb, and click **Sync**.
 
 ## 2. Import the generated deck
@@ -21,7 +21,7 @@ Do not share a preset between language decks and technical or factual decks.
 1. Click the gear icon next to **Bengaluru Kannada** -> **Options**.
 2. Create a new preset named `Bengaluru Kannada Spoken` (click the dropdown arrow next to Save -> **Add Preset**).
 3. Under **Daily Limits**:
-   - **New cards/day:** `7` (adjust between `6` and `8` based on how busy your week is).
+   - **New cards/day:** `4` (Side-Quest Mode: ~5–8 min/day; bump to `6`–`7` for Standard Mode when desired).
    - **Maximum reviews/day:** `9999` (never cap reviews, or FSRS scheduling falls behind).
 4. Under **New Cards**:
    - **Learning steps:** `1m 10m`
@@ -34,7 +34,7 @@ Do not share a preset between language decks and technical or factual decks.
    - Set **Desired retention** to `0.90`.
    - Set **Maximum interval** to `365` days (prevents rare street phrases from drifting too far out).
    - Once you accumulate 400+ reviews, click **Optimize** inside FSRS settings to fit parameters to your own recall curve.
-7. Click **Save to All Subdecks**, then **Sync** so your phone receives the exact same preset and cards.
+7. Click **Save to All Subdecks**. Clicking **Sync** is optional if you are studying solely on Mac Desktop (or click **Sync** if you linked a free AnkiWeb account for backup or mobile Safari reviews).
 
 ## 4. Optional: live sync from CLI via AnkiConnect
 

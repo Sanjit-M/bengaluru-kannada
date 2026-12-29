@@ -4,10 +4,13 @@ from pathlib import Path
 
 from kannada_srs.models import (
     ClozeItem,
+    DayLesson,
+    DialogueTurn,
     LocalReply,
     OpeningLine,
     PartnerDrill,
     PhraseItem,
+    QuickCheckPrompt,
     StreetMission,
     TransferNote,
     WeekCurriculum,
@@ -115,9 +118,59 @@ def _sample_week(
 def test_real_curriculum_passes_validation() -> None:
     weeks = load_all_weeks(ROOT / "curriculum")
     assert len(weeks) >= 2
+    for _, week in weeks[:2]:
+        assert [lesson.day for lesson in week.lessons] == [1, 2, 3, 4, 5]
     noticing = load_noticing_log(ROOT / "logs" / "noticing.yaml")
     issues = validate_curriculum(weeks, noticing_log=noticing)
     assert issues == []
+
+
+def test_linter_rejects_literary_kannada_in_day_lesson_dialogue() -> None:
+    week = _sample_week()
+    week.lessons.append(
+        DayLesson(
+            day=1,
+            title="Test Lesson",
+            core_unlock="Use colloquial endings only.",
+            dialogue_context="At an auto stand.",
+            mini_dialogue=[
+                DialogueTurn(speaker="You", spoken_phonetic="nānu hōguttēne", english="I will go"),
+                DialogueTurn(speaker="Auto aṇṇa", spoken_phonetic="sari banni", english="Okay come"),
+            ],
+            quick_check=[
+                QuickCheckPrompt(prompt_english="Say stop here", answer_phonetic="illi nil'si"),
+                QuickCheckPrompt(prompt_english="Say okay", answer_phonetic="sari"),
+            ],
+            solo_desk_rep="Say illi nil'si aloud three times.",
+            optional_street_rep="Use illi nil'si in a cab once.",
+        )
+    )
+    issues = validate_curriculum([(Path("week01.yaml"), week)])
+    assert any("non-colloquial" in issue.message for issue in issues)
+
+
+def test_linter_rejects_telugu_script_in_day_lesson() -> None:
+    week = _sample_week()
+    week.lessons.append(
+        DayLesson(
+            day=1,
+            title="Test Lesson",
+            core_unlock="Telugu equivalent is తెలుగు script here.",
+            dialogue_context="At an auto stand.",
+            mini_dialogue=[
+                DialogueTurn(speaker="You", spoken_phonetic="illi nil'si", english="Stop here"),
+                DialogueTurn(speaker="Auto aṇṇa", spoken_phonetic="ఇక్కడ", english="Here"),
+            ],
+            quick_check=[
+                QuickCheckPrompt(prompt_english="Say stop here", answer_phonetic="illi nil'si"),
+                QuickCheckPrompt(prompt_english="Say okay", answer_phonetic="sari"),
+            ],
+            solo_desk_rep="Say illi nil'si aloud three times.",
+            optional_street_rep="Use illi nil'si in a cab once.",
+        )
+    )
+    issues = validate_curriculum([(Path("week01.yaml"), week)])
+    assert sum("no Telugu script" in issue.message for issue in issues) >= 2
 
 
 def test_linter_rejects_literary_kannada_in_spoken_fields() -> None:

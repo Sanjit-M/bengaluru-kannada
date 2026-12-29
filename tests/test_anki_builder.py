@@ -32,6 +32,23 @@ def test_guids_are_deterministic_across_compilations() -> None:
     assert len({s.guid for s in specs_a}) == len(specs_a)
 
 
+def test_notes_are_ordered_by_day_within_each_week() -> None:
+    weeks = load_all_weeks(ROOT / "curriculum")
+    specs = compile_note_specs(weeks)
+    assert len(specs) == 118
+
+    for week_num in (1, 2):
+        week_tag = f"week:{week_num:02d}"
+        week_specs = [s for s in specs if week_tag in s.tags]
+        days = [int(next(t.split(":")[1] for t in s.tags if t.startswith("day:"))) for s in week_specs]
+        assert days == sorted(days), f"Notes in {week_tag} are not ordered by day: {days}"
+
+    # Week 1 Day 2 clozes/contrasts must appear before Week 1 Day 3 phrases
+    w1_ids = [(s.item_id, s.card_type) for s in specs if "week:01" in s.tags]
+    assert w1_ids.index(("w1_cloze_dest_ge", "cloze")) < w1_ids.index(("w1_d3_beku", "listen"))
+    assert w1_ids.index(("w1_contrast_hogtira_literary", "contrast")) < w1_ids.index(("w1_d3_beku", "listen"))
+
+
 def test_build_deck_skip_audio_produces_valid_sqlite_apkg(tmp_path: Path) -> None:
     weeks = load_all_weeks(ROOT / "curriculum")
     out_apkg = tmp_path / "test_deck.apkg"

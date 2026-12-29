@@ -1,12 +1,164 @@
 week: 1
 title: Autos, Cabs & Directions
 theme: Surviving your first week of Bengaluru auto and cab rides using natural colloquial Kannada, anchored to spoken Telugu and Hindi.
-daily_new_cap: 8
+daily_new_cap: 4
 learning_objectives:
   - Hail an auto driver politely and ask if they will go to your destination using -ge
   - Direct a driver live using right, left, straight, ahead, back, and stop
   - Express want, refusal, knowledge, and existence without falling into Telugu false friends
   - Complete 3 short street micro-missions and 2 partner drills in Bengaluru Kannada
+
+lessons:
+  - day: 1
+    title: Politeness & Emergency Parachute
+    estimated_min: 3
+    core_unlock: >-
+      Bengaluru street Kannada shares its core social glue directly with spoken Telugu: aṇṇa = anna (brother), sari = sarē (okay), and paravāgilla = paravālēdu (no problem). The one habit to wire in on Day 1 is your parachute sentence ending in -tā idīni (mirroring Telugu -tunnānu / Hindi rahā hūṁ), which instantly slows drivers down without switching to English.
+    dialogue_context: "You hail an auto outside your apartment and the driver replies too fast."
+    mini_dialogue:
+      - speaker: You
+        spoken_phonetic: "aṇṇa!"
+        english: "Brother! (Excuse me)"
+      - speaker: Auto aṇṇa
+        spoken_phonetic: "hēḷi sār, ellige hōgbēku?"
+        english: "Tell me sir, where do you need to go?"
+      - speaker: You
+        spoken_phonetic: "swalpa nidāna hēḷi, nān Kannada kalītā idīni"
+        english: "Speak a little slowly, I'm learning Kannada"
+      - speaker: Auto aṇṇa
+        spoken_phonetic: "sari, paravāgilla sār!"
+        english: "Okay, no problem sir!"
+    quick_check:
+      - prompt_english: "Get a male auto driver or shopkeeper's attention politely."
+        answer_phonetic: "aṇṇa!"
+        hint: "Retroflex double -ṇṇ-"
+      - prompt_english: "Say 'Okay, no problem' when someone apologizes or adjusts."
+        answer_phonetic: "sari, paravāgilla"
+      - prompt_english: "Ask someone speaking too fast to slow down because you're learning Kannada."
+        answer_phonetic: "swalpa nidāna hēḷi, nān Kannada kalītā idīni"
+        hint: "Use kalītā idīni ('am learning')"
+    solo_desk_rep: "At your desk, say 'aṇṇa... sari, paravāgilla... swalpa nidāna hēḷi, nān Kannada kalītā idīni' aloud 3 times without looking at the screen."
+    optional_street_rep: "Next time you step into a cab, auto, or lift with a delivery rider, open with 'aṇṇa!' and answer 'sari, paravāgilla' once."
+
+  - day: 2
+    title: Hailing Autos & Destination -ge
+    estimated_min: 3
+    core_unlock: >-
+      Destination and verb endings map almost 1-to-1 to spoken Telugu: attach -ge onto any place name just like Telugu -ki (Indiranagar-ge = Indiranagar-ki). Pair that with polite question -tīrā (will you...?, Telugu -tārā), need-to -bēku (Telugu -āli), and the universal Bengaluru negative -alla (won't / don't).
+    dialogue_context: "You ask a parked auto driver near a junction if he'll take you to Indiranagar."
+    mini_dialogue:
+      - speaker: You
+        spoken_phonetic: "aṇṇa, Indiranagar-ge hōgtīrā?"
+        english: "Brother, will you go to Indiranagar?"
+      - speaker: Auto aṇṇa
+        spoken_phonetic: "illa sār, alli-ge hōgalla"
+        english: "No sir, I won't go there"
+      - speaker: You
+        spoken_phonetic: "sari, paravāgilla. nān Metro station-ge hōgbēku, bartīrā?"
+        english: "Okay, no problem. I need to go to the Metro station, will you come?"
+      - speaker: Auto aṇṇa
+        spoken_phonetic: "haudu sār, banni"
+        english: "Yes sir, come"
+    quick_check:
+      - prompt_english: "Ask an auto driver: 'Brother, will you go to Indiranagar?'"
+        answer_phonetic: "aṇṇa, Indiranagar-ge hōgtīrā?"
+      - prompt_english: "Say: 'I need to go to the Metro station.'"
+        answer_phonetic: "nān Metro station-ge hōgbēku"
+        hint: "Verb stem hōg- + -bēku"
+      - prompt_english: "Say: 'No sir, I won't go there.'"
+        answer_phonetic: "illa sār, alli-ge hōgalla"
+    solo_desk_rep: "Swap in 3 Bengaluru spots you actually visit aloud: '<Place>-ge hōgtīrā?', 'nān <Place>-ge hōgbēku', 'alli-ge hōgalla'."
+    optional_street_rep: "Even if you booked via app, confirm your destination with 'aṇṇa, <Area>-ge hōgbēku' when getting in."
+
+  - day: 3
+    title: Want, Refusal & Telugu False Friends
+    estimated_min: 3
+    core_unlock: >-
+      Grammar stays identical to Telugu (nanage = nāku, ideyā? = undā?), so the only trap is vocabulary interference. Block Telugu kāvali / vaddhu / telīdu right here and lock in Kannada bēku (want), bēḍa (don't want), and gottilla (don't know).
+    dialogue_context: "Outside a Metro gate, a driver offers a ride you don't want, and another asks for change."
+    mini_dialogue:
+      - speaker: Auto aṇṇa 1
+        spoken_phonetic: "sār, auto bēkā?"
+        english: "Sir, do you want an auto?"
+      - speaker: You
+        spoken_phonetic: "bēḍa aṇṇa, thank you"
+        english: "No thanks, brother"
+      - speaker: Auto aṇṇa 2
+        spoken_phonetic: "change ideyā sār?"
+        english: "Do you have change, sir?"
+      - speaker: You
+        spoken_phonetic: "nanage gottilla aṇṇa, check māḍtīni"
+        english: "I don't know brother, I'll check"
+    quick_check:
+      - prompt_english: "Tell someone at your gate: 'I need an auto.'"
+        answer_phonetic: "nanage ondu auto bēku"
+        hint: "Not kāvali — use bēku"
+      - prompt_english: "Politely turn down an offer: 'No thanks, brother.'"
+        answer_phonetic: "bēḍa aṇṇa, thank you"
+      - prompt_english: "Ask a shopkeeper or driver: 'Do you have change?'"
+        answer_phonetic: "change ideyā?"
+    solo_desk_rep: "Drill the reflex pair aloud 3 times fast: 'bēku / bēḍa, ideyā / illa, nanage gottilla'—zero hesitation."
+    optional_street_rep: "Say 'bēḍa aṇṇa, thank you' to the next auto driver or flyer vendor you politely decline."
+
+  - day: 4
+    title: Live Driving Directions
+    estimated_min: 3
+    core_unlock: >-
+      Polite commands in Bengaluru Kannada end in -i (hōgi, togoḷḷi, banni), matching Telugu -aṇḍi. Keep 'straight', 'right', and 'left' in natural Bengaluru English-Kannada mix, and use the crisp 2-syllable street contraction nil'si (never textbook nillisi) to stop.
+    dialogue_context: "You are guiding a cab driver through the last two turns to your street."
+    mini_dialogue:
+      - speaker: You
+        spoken_phonetic: "aṇṇa, straight hōgi"
+        english: "Brother, go straight"
+      - speaker: You
+        spoken_phonetic: "munde left-ge togoḷḷi... illi right-ge togoḷḷi"
+        english: "Take a left ahead... take a right here"
+      - speaker: Cab aṇṇa
+        spoken_phonetic: "gate pass āyta?"
+        english: "Did we pass the gate?"
+      - speaker: You
+        spoken_phonetic: "haudu, swalpa hinde banni... illi nil'si aṇṇa"
+        english: "Yes, come back a little... stop here, brother"
+    quick_check:
+      - prompt_english: "Tell the driver to take a right here."
+        answer_phonetic: "illi right-ge togoḷḷi"
+      - prompt_english: "The cab passed your gate. Ask him to reverse a bit."
+        answer_phonetic: "swalpa hinde banni"
+        hint: "Double -nn- in banni"
+      - prompt_english: "Tell the driver to stop right here."
+        answer_phonetic: "illi nil'si aṇṇa"
+    solo_desk_rep: "Trace your actual last 3 turns home with your hand and speak the sequence aloud: 'straight hōgi -> left-ge togoḷḷi -> swalpa hinde banni -> illi nil'si'."
+    optional_street_rep: "On your next cab or auto ride, guide at least the final turn and stop using 'illi nil'si aṇṇa'."
+
+  - day: 5
+    title: Micro-Stops, Landmarks & Drop-Offs
+    estimated_min: 3
+    core_unlock: >-
+      To pinpoint spots without full sentences, snap hatra ('near', matching Telugu daggara) directly after any landmark (ā gate hatra). Combine elli (where) + ide (is) into ellide? to ask locations, and use iḷisi specifically when asking a driver to drop you off.
+    dialogue_context: "You're wrapping up a ride near a busy gate and asking where the Metro entrance is."
+    mini_dialogue:
+      - speaker: You
+        spoken_phonetic: "aṇṇa, ā gate hatra nil'si"
+        english: "Brother, stop near that gate"
+      - speaker: Auto aṇṇa
+        spoken_phonetic: "illi nil'slā?"
+        english: "Shall I stop here?"
+      - speaker: You
+        spoken_phonetic: "alli bēḍa, illi iḷisi. Metro station ellide?"
+        english: "Not there, drop me here. Where is the Metro station?"
+      - speaker: Auto aṇṇa
+        spoken_phonetic: "straight hōgi, right-ge ide sār"
+        english: "Go straight, it's on the right sir"
+    quick_check:
+      - prompt_english: "Tell a rider on the phone: 'Wait a bit, I'm coming.'"
+        answer_phonetic: "swalpa wait māḍi, bartīni"
+      - prompt_english: "Tell the driver: 'Not there, drop me here.'"
+        answer_phonetic: "alli bēḍa, illi iḷisi"
+        hint: "Use iḷisi for dropping off"
+      - prompt_english: "Ask someone on the sidewalk: 'Where is the Metro station?'"
+        answer_phonetic: "Metro station ellide?"
+    solo_desk_rep: "Practice the landmark drop-off aloud 3 times: 'ondu nimisha illi nil'si' -> 'ā gate hatra nil'si' -> 'alli bēḍa, illi iḷisi'."
+    optional_street_rep: "Tell a Swiggy/Blinkit rider on the phone 'swalpa wait māḍi, bartīni' or ask a guard '<Landmark> ellide?'."
 
 phrases:
   # Day 1: Attention, politeness, core responses

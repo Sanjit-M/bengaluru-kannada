@@ -2,15 +2,41 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
 from pathlib import Path
 
-from kannada_srs.models import WeekCurriculum
+from kannada_srs.models import DayLesson, WeekCurriculum
 from kannada_srs.validator import load_all_weeks
 
 
 def _esc_cell(text: str) -> str:
     return text.replace("|", "\\|").replace("\n", " ")
+
+
+def lesson_number(week_num: int, day: int) -> int:
+    """Return global sequential lesson index (L01..L10 for Weeks 1-2)."""
+    return (week_num - 1) * 5 + day
+
+
+def lesson_note_stem(week: WeekCurriculum, day: int, day_lesson: DayLesson | None) -> str:
+    """Build deterministic Obsidian note filename stem for a daily lesson."""
+    num = lesson_number(week.week, day)
+    if day_lesson is not None:
+        return f"L{num:02d} - {day_lesson.title}"
+    return f"L{num:02d} - Week {week.week:02d} Day {day}"
+
+
+def _lessons_by_day(week: WeekCurriculum) -> dict[int, DayLesson]:
+    return {lesson.day: lesson for lesson in week.lessons}
+
+
+def _active_days(week: WeekCurriculum) -> list[int]:
+    days = (
+        {lesson.day for lesson in week.lessons}
+        | {p.day for p in week.phrases}
+        | {c.day for c in week.clozes}
+        | {ct.day for ct in week.contrasts}
+    )
+    return sorted(days)
 
 
 def render_hub_note(weeks: list[WeekCurriculum]) -> str:
@@ -23,59 +49,233 @@ def render_hub_note(weeks: list[WeekCurriculum]) -> str:
         "",
         "# Bengaluru Kannada hub",
         "",
-        "Daily 15 to 20 minute spoken Bengaluru Kannada system. Anki handles FSRS memory scheduling and audio; this folder holds your readable lessons, street mission checklists, and field noticing log.",
+        "> [!tip] Do this today (Side-Quest Mode: 5–8 min)",
+        "> 1. Open your next unchecked lesson (`L01`–`L10`) below and read/speak aloud (2–3 min).",
+        "> 2. Open Anki Desktop → `Bengaluru Kannada` → clear due reviews + `4` new cards aloud (5 min).",
+        "> 3. Done — back to programming. (Street reps and `/kannada roleplay` are optional bonuses.)",
         "",
-        "## Core guides",
+        "## Start-to-finish track",
         "",
-        "- [[01 - Phonology & Diacritic Guide]] (5-minute sound map from Hindi and spoken Telugu)",
-        "- [[02 - Daily Routine & Anki FSRS]] (daily 15-minute loop and Anki settings)",
-        "- [[03 - Science & Resources]] (SLA principles and free native audio supplements)",
-        "- [[04 - Roadmap Weeks 3 to 6]] (upcoming verb engine, darshinis, past tense, small talk)",
-        "- [[Field Noticing Log]] (phrases you overhear on Bengaluru rides before mining into Anki)",
-        "",
-        "## Daily 15 to 20 minute checklist",
-        "",
-        "- [ ] Clear due Anki FSRS reviews aloud (`Bengaluru Kannada`)",
-        "- [ ] Encode 7 new cards (shadow audio twice aloud)",
-        "- [ ] 1 real Bengaluru touchpoint or 3-minute Gemini Live / Sarvam Indus voice drill",
-        "",
-        "## Weekly lessons and speaking missions",
+        "- [ ] **Step 0 (One-time, 5 min):** [[01 - Phonology & Diacritic Guide]] (sound key from Hindi & spoken Telugu)",
         "",
     ]
 
     for week in weeks:
-        lesson_link = f"[[Week {week.week:02d} - {week.title}]]"
+        unit_link = f"[[Week {week.week:02d} - {week.title}]]"
         mission_link = f"[[Week {week.week:02d} - Street Missions & Partner Drills]]"
         lines.append(
-            f"- [ ] **Week {week.week:02d}:** {lesson_link} | {mission_link} "
-            f"({len(week.phrases)} phrases, {len(week.street_missions)} missions, {len(week.partner_drills)} partner drills)"
+            f"- [ ] **Unit {week.week}: {week.title}** — {unit_link} | {mission_link} "
+            f"({len(week.phrases)} phrases, {len(week.clozes)} clozes, {len(week.contrasts)} contrasts)"
         )
+        by_day = _lessons_by_day(week)
+        for day in _active_days(week):
+            stem = lesson_note_stem(week, day, by_day.get(day))
+            lines.append(f"  - [ ] [[{stem}]]")
 
     lines.extend(
         [
-            "- [ ] **Week 03:** Spoken verb engine (see [[04 - Roadmap Weeks 3 to 6]])",
-            "- [ ] **Week 04:** Darshinis, shops, markets, and delivery calls",
-            "- [ ] **Week 05:** Spoken past tense, time anchors, and apartment logistics",
-            "- [ ] **Week 06:** Bengaluru discourse particles and natural small talk",
+            "",
+            "### Units 3–6 (Up next)",
+            "",
+            "- [ ] [[04 - Roadmap Weeks 3 to 6]] (spoken verb engine, darshinis/delivery, past tense, small talk)",
+            "",
+            "## Core guides & logs",
+            "",
+            "- [[02 - Daily Routine & Anki FSRS]] (Side-Quest 5–8 min loop & Anki settings)",
+            "- [[03 - Science & Resources]] (SLA principles and free native audio supplements)",
+            "- [[Field Noticing Log]] (phrases you overhear on Bengaluru rides before mining into Anki)",
             "",
         ]
     )
     return "\n".join(lines)
 
 
-def render_week_lesson_note(week: WeekCurriculum) -> str:
-    """Compile one WeekCurriculum into a Day 1 to Day 5 Obsidian lesson handbook."""
-    mission_link = f"[[Week {week.week:02d} - Street Missions & Partner Drills]]"
+def render_day_lesson_note(
+    week: WeekCurriculum,
+    day: int,
+    day_lesson: DayLesson | None,
+    prev_stem: str | None,
+    next_stem: str | None,
+) -> str:
+    """Render a focused single-day guided lesson note (L01..L10)."""
+    num = lesson_number(week.week, day)
+    unit_link = f"[[Week {week.week:02d} - {week.title}]]"
+    heading_title = day_lesson.title if day_lesson is not None else f"Week {week.week:02d} Day {day}"
+    read_min = day_lesson.estimated_min if day_lesson is not None else 3
+
+    nav_parts = [f"Up: [[00 - Bengaluru Kannada Hub]]", f"Unit: {unit_link}"]
+    if prev_stem:
+        nav_parts.append(f"← [[{prev_stem}]]")
+    if next_stem:
+        nav_parts.append(f"[[{next_stem}]] →")
+
     lines: list[str] = [
         "---",
-        f"tags: [kannada, bengaluru, lesson, week-{week.week:02d}]",
+        f"tags: [kannada, bengaluru, lesson, week-{week.week:02d}, day-{day:02d}]",
         f"week: {week.week}",
+        f"day: {day}",
+        f"lesson: {num}",
         "type: lesson",
+        "---",
+        "",
+        " | ".join(nav_parts),
+        "",
+        f"# L{num:02d}: {heading_title}",
+        "",
+        f"Unit {week.week} · ~{read_min} min read + 5 min Anki (Side-Quest Mode)",
+        "",
+    ]
+
+    if day_lesson is not None:
+        lines.extend(
+            [
+                "## 1. 60-Second Unlock",
+                "",
+                "> [!abstract] Today's 1 pattern",
+                f"> {day_lesson.core_unlock}",
+                "",
+            ]
+        )
+
+    day_phrases = [p for p in week.phrases if p.day == day]
+    lines.extend(["## 2. Core Phrases", ""])
+    script_rows: list[str] = []
+    for p in day_phrases:
+        bridge = f"**Te:** {p.transfer.telugu_phonetic}"
+        if p.transfer.hindi_hint:
+            bridge += f" / **Hi:** {p.transfer.hindi_hint}"
+        bridge += f" — {p.transfer.why_it_works}"
+        lines.extend(
+            [
+                f"### `{p.spoken_phonetic}`",
+                "",
+                f"- **Meaning:** {p.english_meaning}",
+                f"- **Literal order:** {p.literal_gloss}",
+                f"- **Bridge:** {bridge}",
+                "",
+            ]
+        )
+        if p.usage_note:
+            lines.extend([f"> [!tip] Street note", f"> {p.usage_note}", ""])
+        script_rows.append(f"- `{p.spoken_phonetic}`: {p.spoken_kannada}")
+
+    if script_rows:
+        lines.extend(
+            [
+                "<details>",
+                f"<summary>Colloquial Kannada script (L{num:02d})</summary>",
+                "",
+                *script_rows,
+                "",
+                "</details>",
+                "",
+            ]
+        )
+
+    if day_lesson is not None:
+        lines.extend(
+            [
+                "## 3. Mini-Dialogue",
+                "",
+                f"*{day_lesson.dialogue_context}*",
+                "",
+                "| Speaker | Spoken Bengaluru | Meaning |",
+                "|---|---|---|",
+            ]
+        )
+        for turn in day_lesson.mini_dialogue:
+            lines.append(
+                f"| **{_esc_cell(turn.speaker)}** | `{_esc_cell(turn.spoken_phonetic)}` | {_esc_cell(turn.english)} |"
+            )
+        lines.append("")
+
+    day_clozes = [c for c in week.clozes if c.day == day]
+    day_contrasts = [ct for ct in week.contrasts if ct.day == day]
+    lines.extend(["## 4. Today's Pattern Cloze & Trap Watch", ""])
+    if not day_clozes and not day_contrasts:
+        lines.extend(["No extra grammar traps today — focus on rhythm and speaking aloud.", ""])
+    else:
+        for c in day_clozes:
+            lines.extend(
+                [
+                    f"- **{c.grammar_pattern}** — {c.prompt_context}: `{c.sentence_with_blank}`",
+                    "  <details>",
+                    "  <summary>Answer</summary>",
+                    "",
+                    f"  **`{c.target_phonetic}`** → `{c.full_spoken_phonetic}` ({c.english_meaning})",
+                    f"  *Tip:* {c.contrast_hint}",
+                    "",
+                    "  </details>",
+                    "",
+                ]
+            )
+        for ct in day_contrasts:
+            lines.extend(
+                [
+                    f"> [!warning] {ct.contrast_type}: {ct.trap_or_source} -> `{ct.target_phonetic}`",
+                    f"> **Use in a sentence:** `{ct.example_spoken_phonetic}` ({ct.example_english})",
+                    ">",
+                    f"> {ct.explanation}",
+                    "",
+                ]
+            )
+
+    if day_lesson is not None:
+        lines.extend(["## 5. 60-Second Speak-Aloud Check", ""])
+        for idx, check in enumerate(day_lesson.quick_check, start=1):
+            hint_part = f" *(Hint: {check.hint})*" if check.hint else ""
+            lines.append(f"{idx}. {check.prompt_english}{hint_part}")
+        lines.extend(
+            [
+                "",
+                "<details>",
+                "<summary>Check your spoken Kannada</summary>",
+                "",
+            ]
+        )
+        for idx, check in enumerate(day_lesson.quick_check, start=1):
+            lines.append(f"{idx}. `{check.answer_phonetic}`")
+        lines.extend(
+            [
+                "",
+                "</details>",
+                "",
+                "> [!tip] Solo desk rep (30s)",
+                f"> {day_lesson.solo_desk_rep}",
+                "",
+                "> [!note] Optional street rep (zero pressure)",
+                f"> {day_lesson.optional_street_rep}",
+                "",
+            ]
+        )
+
+    lines.extend(
+        [
+            "## 6. Done for Today",
+            "",
+            "- [ ] Read this lesson aloud (~3 min)",
+            "- [ ] Passed the speak-aloud check",
+            "- [ ] Cleared Anki reviews + 4 new cards",
+            "",
+        ]
+    )
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def render_week_lesson_note(week: WeekCurriculum) -> str:
+    """Compile one WeekCurriculum into a Unit Overview & Checkpoint note linking to L01..L10."""
+    mission_link = f"[[Week {week.week:02d} - Street Missions & Partner Drills]]"
+    by_day = _lessons_by_day(week)
+    lines: list[str] = [
+        "---",
+        f"tags: [kannada, bengaluru, unit-overview, week-{week.week:02d}]",
+        f"week: {week.week}",
+        "type: unit-overview",
         "---",
         "",
         f"Up: [[00 - Bengaluru Kannada Hub]] | Speaking checklists: {mission_link}",
         "",
-        f"# Week {week.week:02d}: {week.title}",
+        f"# Unit {week.week:02d}: {week.title}",
         "",
         f"**Theme:** {week.theme}",
         "",
@@ -85,83 +285,45 @@ def render_week_lesson_note(week: WeekCurriculum) -> str:
     for obj in week.learning_objectives:
         lines.append(f"- {obj}")
 
-    lines.extend(["", "## Week progress", ""])
-    for day in range(1, 6):
-        lines.append(f"- [ ] Day {day}")
+    lines.extend(["", "## Lessons in this unit", ""])
+    for day in _active_days(week):
+        stem = lesson_note_stem(week, day, by_day.get(day))
+        phrase_count = sum(1 for p in week.phrases if p.day == day)
+        lines.append(f"- [ ] [[{stem}]] ({phrase_count} phrases)")
 
-    phrases_by_day: dict[int, list] = defaultdict(list)
-    for phrase in week.phrases:
-        phrases_by_day[phrase.day].append(phrase)
-
-    lines.extend(["", "## Daily spoken lessons", ""])
-    for day in range(1, 6):
-        day_phrases = phrases_by_day.get(day, [])
-        if not day_phrases:
-            continue
-        lines.extend(
-            [
-                f"### Day {day}",
-                "",
-                "| Spoken Bengaluru | English | Literal SOV gloss | Spoken Telugu / Hindi bridge | Register |",
-                "|---|---|---|---|---|",
-            ]
-        )
-        notes_for_day: list[str] = []
-        script_rows: list[str] = []
-        for p in day_phrases:
-            bridge = f"**Te:** {p.transfer.telugu_phonetic}"
-            if p.transfer.hindi_hint:
-                bridge += f" / **Hi:** {p.transfer.hindi_hint}"
-            bridge += f" ({p.transfer.why_it_works})"
-            lines.append(
-                f"| `{_esc_cell(p.spoken_phonetic)}` | {_esc_cell(p.english_meaning)} | "
-                f"{_esc_cell(p.literal_gloss)} | {_esc_cell(bridge)} | `{p.speech_register}` |"
-            )
-            if p.usage_note:
-                notes_for_day.append(f"**{p.spoken_phonetic}:** {p.usage_note}")
-            script_rows.append(f"- `{p.spoken_phonetic}`: {p.spoken_kannada}")
-
-        if notes_for_day:
-            lines.append("")
-            for note in notes_for_day:
-                lines.append(f"> [!tip] Street note\n> {note}\n")
-
-        lines.extend(
-            [
-                "",
-                "<details>",
-                f"<summary>Colloquial Kannada script (Day {day})</summary>",
-                "",
-                *script_rows,
-                "",
-                "</details>",
-                "",
-            ]
-        )
+    lines.extend(
+        [
+            "",
+            "## Unit checkpoint (Days 6–7 consolidation)",
+            "",
+            "- [ ] Clear Anki reviews with zero new cards for 1–2 days if reviews feel heavy",
+            f"- [ ] Optional: try 1 micro-mission from {mission_link} or run `/kannada roleplay` in chat",
+            "",
+        ]
+    )
 
     if week.clozes:
         lines.extend(
             [
-                "## Pattern drills (clozes)",
+                "## Pattern drills index (clozes)",
                 "",
-                "| Grammar pattern | Prompt | Sentence with blank | Answer | Contrast hint |",
-                "|---|---|---|---|---|",
+                "| Day | Grammar pattern | Sentence with blank | Answer |",
+                "|---|---|---|---|",
             ]
         )
         for c in week.clozes:
             lines.append(
-                f"| {_esc_cell(c.grammar_pattern)} | {_esc_cell(c.prompt_context)} | "
-                f"`{_esc_cell(c.sentence_with_blank)}` | `{_esc_cell(c.target_phonetic)}` | "
-                f"{_esc_cell(c.contrast_hint)} |"
+                f"| Day {c.day} | {_esc_cell(c.grammar_pattern)} | "
+                f"`{_esc_cell(c.sentence_with_blank)}` | `{_esc_cell(c.target_phonetic)}` |"
             )
         lines.append("")
 
     if week.contrasts:
-        lines.extend(["## False friends and street contractions", ""])
+        lines.extend(["## False friends and street contractions index", ""])
         for ct in week.contrasts:
             lines.extend(
                 [
-                    f"> [!warning] {ct.contrast_type}: {ct.trap_or_source} -> `{ct.target_phonetic}`",
+                    f"> [!warning] Day {ct.day} · {ct.contrast_type}: {ct.trap_or_source} -> `{ct.target_phonetic}`",
                     f"> **Use in a sentence:** `{ct.example_spoken_phonetic}` ({ct.example_english})",
                     ">",
                     f"> {ct.explanation}",
@@ -364,6 +526,20 @@ def export_obsidian_vault(
         target / "04 - Roadmap Weeks 3 to 6.md",
         _wrap_doc_note(["kannada", "bengaluru", "roadmap"], roadmap_body),
     )
+
+    ordered_lessons: list[tuple[WeekCurriculum, int, DayLesson | None, str]] = []
+    for week in weeks:
+        by_day = _lessons_by_day(week)
+        for day in _active_days(week):
+            day_lesson = by_day.get(day)
+            stem = lesson_note_stem(week, day, day_lesson)
+            ordered_lessons.append((week, day, day_lesson, stem))
+
+    for idx, (week, day, day_lesson, stem) in enumerate(ordered_lessons):
+        prev_stem = ordered_lessons[idx - 1][3] if idx > 0 else None
+        next_stem = ordered_lessons[idx + 1][3] if idx + 1 < len(ordered_lessons) else None
+        day_path = lessons_dir / f"{stem}.md"
+        write_note(day_path, render_day_lesson_note(week, day, day_lesson, prev_stem, next_stem))
 
     for week in weeks:
         lesson_path = lessons_dir / f"Week {week.week:02d} - {week.title}.md"

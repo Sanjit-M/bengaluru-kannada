@@ -149,6 +149,36 @@ class PartnerDrill(StrictModel):
     debrief_questions: list[str] = Field(min_length=1)
 
 
+class DialogueTurn(StrictModel):
+    """Single turn inside a daily Bengaluru mini-dialogue."""
+
+    speaker: str = Field(min_length=1, max_length=40)
+    spoken_phonetic: str = Field(min_length=2)
+    english: str = Field(min_length=2)
+
+
+class QuickCheckPrompt(StrictModel):
+    """Active English-to-Kannada speak-aloud self-check prompt."""
+
+    prompt_english: str = Field(min_length=3)
+    answer_phonetic: str = Field(min_length=2)
+    hint: str | None = None
+
+
+class DayLesson(StrictModel):
+    """Guided daily micro-lesson anchoring phrases, dialogue, and solo practice."""
+
+    day: int = Field(ge=1, le=5)
+    title: str = Field(min_length=3, max_length=80)
+    estimated_min: int = Field(ge=2, le=10, default=3)
+    core_unlock: str = Field(min_length=10)
+    dialogue_context: str = Field(min_length=5)
+    mini_dialogue: list[DialogueTurn] = Field(min_length=2)
+    quick_check: list[QuickCheckPrompt] = Field(min_length=2)
+    solo_desk_rep: str = Field(min_length=10)
+    optional_street_rep: str = Field(min_length=10)
+
+
 class WeekCurriculum(StrictModel):
     """Complete weekly curriculum unit combining SRS items and speaking tasks."""
 
@@ -157,6 +187,7 @@ class WeekCurriculum(StrictModel):
     theme: str = Field(min_length=5)
     daily_new_cap: int = Field(ge=4, le=12, default=8)
     learning_objectives: list[str] = Field(min_length=2)
+    lessons: list[DayLesson] = Field(default_factory=list)
     phrases: list[PhraseItem] = Field(min_length=1)
     clozes: list[ClozeItem] = Field(default_factory=list)
     contrasts: list[ContrastItem] = Field(default_factory=list)

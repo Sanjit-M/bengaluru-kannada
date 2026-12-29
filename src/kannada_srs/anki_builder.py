@@ -207,131 +207,143 @@ def compile_note_specs(
     for _, week in weeks:
         deck_name = _week_deck_name(week.week, week.title)
         deck_id = stable_int_id(f"bengaluru-kannada:deck:week:{week.week}")
+        sorted_days = sorted(
+            {p.day for p in week.phrases}
+            | {c.day for c in week.clozes}
+            | {ct.day for ct in week.contrasts}
+        )
 
-        for phrase in week.phrases:
-            audio_file = _audio_filename(phrase.id)
-            audio_tag = _sound_tag(phrase.id)
-            base_tags = [
-                f"week:{week.week:02d}",
-                f"day:{phrase.day:02d}",
-                f"topic:{phrase.topic}",
-                f"telugu:{phrase.transfer.telugu_relation}",
-                f"register:{phrase.speech_register}",
-            ]
-            common_fields = {
-                "ItemId": phrase.id,
-                "Situation": phrase.situation,
-                "Audio": audio_tag,
-                "SpokenPhonetic": phrase.spoken_phonetic,
-                "SpokenKannada": phrase.spoken_kannada,
-                "EnglishMeaning": phrase.english_meaning,
-                "LiteralGloss": phrase.literal_gloss,
-                "Register": phrase.speech_register,
-                "TeluguPhonetic": phrase.transfer.telugu_phonetic,
-                "TeluguRelation": phrase.transfer.telugu_relation,
-                "HindiHint": phrase.transfer.hindi_hint or "",
-                "WhyItWorks": phrase.transfer.why_it_works,
-                "UsageNote": phrase.usage_note or "",
-            }
+        for day in sorted_days:
+            for phrase in week.phrases:
+                if phrase.day != day:
+                    continue
+                audio_file = _audio_filename(phrase.id)
+                audio_tag = _sound_tag(phrase.id)
+                base_tags = [
+                    f"week:{week.week:02d}",
+                    f"day:{phrase.day:02d}",
+                    f"topic:{phrase.topic}",
+                    f"telugu:{phrase.transfer.telugu_relation}",
+                    f"register:{phrase.speech_register}",
+                ]
+                common_fields = {
+                    "ItemId": phrase.id,
+                    "Situation": phrase.situation,
+                    "Audio": audio_tag,
+                    "SpokenPhonetic": phrase.spoken_phonetic,
+                    "SpokenKannada": phrase.spoken_kannada,
+                    "EnglishMeaning": phrase.english_meaning,
+                    "LiteralGloss": phrase.literal_gloss,
+                    "Register": phrase.speech_register,
+                    "TeluguPhonetic": phrase.transfer.telugu_phonetic,
+                    "TeluguRelation": phrase.transfer.telugu_relation,
+                    "HindiHint": phrase.transfer.hindi_hint or "",
+                    "WhyItWorks": phrase.transfer.why_it_works,
+                    "UsageNote": phrase.usage_note or "",
+                }
 
-            if "listen" in phrase.cards:
-                specs.append(
-                    NoteSpec(
-                        deck_id=deck_id,
-                        deck_name=deck_name,
-                        model=LISTEN_MODEL,
-                        card_type="listen",
-                        item_id=phrase.id,
-                        audio_filename=audio_file,
-                        fields_by_name=common_fields,
-                        tags=[*base_tags, "type:listen"],
+                if "listen" in phrase.cards:
+                    specs.append(
+                        NoteSpec(
+                            deck_id=deck_id,
+                            deck_name=deck_name,
+                            model=LISTEN_MODEL,
+                            card_type="listen",
+                            item_id=phrase.id,
+                            audio_filename=audio_file,
+                            fields_by_name=common_fields,
+                            tags=[*base_tags, "type:listen"],
+                        )
                     )
-                )
 
-            if "produce" in phrase.cards:
+                if "produce" in phrase.cards:
+                    specs.append(
+                        NoteSpec(
+                            deck_id=deck_id,
+                            deck_name=deck_name,
+                            model=PRODUCE_MODEL,
+                            card_type="produce",
+                            item_id=phrase.id,
+                            audio_filename=audio_file,
+                            fields_by_name={
+                                **common_fields,
+                                "ProductionPrompt": phrase.production_prompt,
+                                "ProductionCue": phrase.production_cue or "",
+                            },
+                            tags=[*base_tags, "type:produce"],
+                        )
+                    )
+
+            for cloze in week.clozes:
+                if cloze.day != day:
+                    continue
                 specs.append(
                     NoteSpec(
                         deck_id=deck_id,
                         deck_name=deck_name,
-                        model=PRODUCE_MODEL,
-                        card_type="produce",
-                        item_id=phrase.id,
-                        audio_filename=audio_file,
+                        model=CLOZE_MODEL,
+                        card_type="cloze",
+                        item_id=cloze.id,
+                        audio_filename=_audio_filename(cloze.id),
                         fields_by_name={
-                            **common_fields,
-                            "ProductionPrompt": phrase.production_prompt,
-                            "ProductionCue": phrase.production_cue or "",
+                            "ItemId": cloze.id,
+                            "GrammarPattern": cloze.grammar_pattern,
+                            "PromptContext": cloze.prompt_context,
+                            "SentenceWithBlank": cloze.sentence_with_blank,
+                            "TargetPhonetic": cloze.target_phonetic,
+                            "Audio": _sound_tag(cloze.id),
+                            "FullSpokenPhonetic": cloze.full_spoken_phonetic,
+                            "FullSpokenKannada": cloze.full_spoken_kannada,
+                            "EnglishMeaning": cloze.english_meaning,
+                            "ContrastHint": cloze.contrast_hint,
+                            "TeluguPhonetic": cloze.transfer.telugu_phonetic,
+                            "TeluguRelation": cloze.transfer.telugu_relation,
+                            "HindiHint": cloze.transfer.hindi_hint or "",
+                            "WhyItWorks": cloze.transfer.why_it_works,
                         },
-                        tags=[*base_tags, "type:produce"],
+                        tags=[
+                            f"week:{week.week:02d}",
+                            f"day:{cloze.day:02d}",
+                            f"topic:{cloze.topic}",
+                            f"telugu:{cloze.transfer.telugu_relation}",
+                            "type:cloze",
+                        ],
                     )
                 )
 
-        for cloze in week.clozes:
-            specs.append(
-                NoteSpec(
-                    deck_id=deck_id,
-                    deck_name=deck_name,
-                    model=CLOZE_MODEL,
-                    card_type="cloze",
-                    item_id=cloze.id,
-                    audio_filename=_audio_filename(cloze.id),
-                    fields_by_name={
-                        "ItemId": cloze.id,
-                        "GrammarPattern": cloze.grammar_pattern,
-                        "PromptContext": cloze.prompt_context,
-                        "SentenceWithBlank": cloze.sentence_with_blank,
-                        "TargetPhonetic": cloze.target_phonetic,
-                        "Audio": _sound_tag(cloze.id),
-                        "FullSpokenPhonetic": cloze.full_spoken_phonetic,
-                        "FullSpokenKannada": cloze.full_spoken_kannada,
-                        "EnglishMeaning": cloze.english_meaning,
-                        "ContrastHint": cloze.contrast_hint,
-                        "TeluguPhonetic": cloze.transfer.telugu_phonetic,
-                        "TeluguRelation": cloze.transfer.telugu_relation,
-                        "HindiHint": cloze.transfer.hindi_hint or "",
-                        "WhyItWorks": cloze.transfer.why_it_works,
-                    },
-                    tags=[
-                        f"week:{week.week:02d}",
-                        f"day:{cloze.day:02d}",
-                        f"topic:{cloze.topic}",
-                        f"telugu:{cloze.transfer.telugu_relation}",
-                        "type:cloze",
-                    ],
+            for contrast in week.contrasts:
+                if contrast.day != day:
+                    continue
+                specs.append(
+                    NoteSpec(
+                        deck_id=deck_id,
+                        deck_name=deck_name,
+                        model=CONTRAST_MODEL,
+                        card_type="contrast",
+                        item_id=contrast.id,
+                        audio_filename=_audio_filename(contrast.id),
+                        fields_by_name={
+                            "ItemId": contrast.id,
+                            "ContrastType": contrast.contrast_type,
+                            "Prompt": contrast.prompt,
+                            "TrapOrSource": contrast.trap_or_source,
+                            "TargetPhonetic": contrast.target_phonetic,
+                            "TargetKannada": contrast.target_kannada,
+                            "Audio": _sound_tag(contrast.id),
+                            "ExampleSpokenPhonetic": contrast.example_spoken_phonetic,
+                            "ExampleSpokenKannada": contrast.example_spoken_kannada,
+                            "ExampleEnglish": contrast.example_english,
+                            "Explanation": contrast.explanation,
+                        },
+                        tags=[
+                            f"week:{week.week:02d}",
+                            f"day:{contrast.day:02d}",
+                            f"topic:{contrast.topic}",
+                            f"contrast:{contrast.contrast_type}",
+                            "type:contrast",
+                        ],
+                    )
                 )
-            )
-
-        for contrast in week.contrasts:
-            specs.append(
-                NoteSpec(
-                    deck_id=deck_id,
-                    deck_name=deck_name,
-                    model=CONTRAST_MODEL,
-                    card_type="contrast",
-                    item_id=contrast.id,
-                    audio_filename=_audio_filename(contrast.id),
-                    fields_by_name={
-                        "ItemId": contrast.id,
-                        "ContrastType": contrast.contrast_type,
-                        "Prompt": contrast.prompt,
-                        "TrapOrSource": contrast.trap_or_source,
-                        "TargetPhonetic": contrast.target_phonetic,
-                        "TargetKannada": contrast.target_kannada,
-                        "Audio": _sound_tag(contrast.id),
-                        "ExampleSpokenPhonetic": contrast.example_spoken_phonetic,
-                        "ExampleSpokenKannada": contrast.example_spoken_kannada,
-                        "ExampleEnglish": contrast.example_english,
-                        "Explanation": contrast.explanation,
-                    },
-                    tags=[
-                        f"week:{week.week:02d}",
-                        f"day:{contrast.day:02d}",
-                        f"topic:{contrast.topic}",
-                        f"contrast:{contrast.contrast_type}",
-                        "type:contrast",
-                    ],
-                )
-            )
 
     if noticing_log is not None and noticing_log.entries:
         mined_deck_name = "Bengaluru Kannada::Field Mined"

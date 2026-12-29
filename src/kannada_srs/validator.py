@@ -31,6 +31,7 @@ LITERARY_PATTERNS: list[tuple[re.Pattern[str], str]] = [
 
 TELUGU_UNICODE_RE = re.compile(r"[\u0C00-\u0C7F]")
 KANNADA_UNICODE_RE = re.compile(r"[\u0C80-\u0CFF]")
+UNSAFE_FILENAME_RE = re.compile(r'[\\/:*?"<>|]')
 
 
 @dataclass(frozen=True)
@@ -207,6 +208,47 @@ def validate_curriculum(
                 issues.append(
                     ValidationIssue(source, drill.id, f"drill.week={drill.week} != file week {expected_week}")
                 )
+
+        seen_lesson_days: set[int] = set()
+        for lesson in week.lessons:
+            lesson_id = f"w{expected_week}_d{lesson.day}_lesson"
+            if lesson.day in seen_lesson_days:
+                issues.append(
+                    ValidationIssue(source, lesson_id, f"Duplicate DayLesson entry for day {lesson.day}")
+                )
+            else:
+                seen_lesson_days.add(lesson.day)
+
+            if UNSAFE_FILENAME_RE.search(lesson.title):
+                issues.append(
+                    ValidationIssue(
+                        source,
+                        lesson_id,
+                        f"Lesson title contains unsafe filename characters: {lesson.title!r}",
+                    )
+                )
+
+            for text in (
+                lesson.title,
+                lesson.core_unlock,
+                lesson.dialogue_context,
+                lesson.solo_desk_rep,
+                lesson.optional_street_rep,
+            ):
+                _check_no_telugu_script(source, lesson_id, text, issues)
+
+            for turn in lesson.mini_dialogue:
+                _check_no_telugu_script(source, lesson_id, turn.speaker, issues)
+                _check_no_telugu_script(source, lesson_id, turn.spoken_phonetic, issues)
+                _check_no_telugu_script(source, lesson_id, turn.english, issues)
+                _check_literary(source, lesson_id, turn.spoken_phonetic, issues)
+
+            for check in lesson.quick_check:
+                _check_no_telugu_script(source, lesson_id, check.prompt_english, issues)
+                _check_no_telugu_script(source, lesson_id, check.answer_phonetic, issues)
+                if check.hint:
+                    _check_no_telugu_script(source, lesson_id, check.hint, issues)
+                _check_literary(source, lesson_id, check.answer_phonetic, issues)
 
     if noticing_log is not None:
         for entry in noticing_log.entries:

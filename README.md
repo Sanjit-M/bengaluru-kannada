@@ -1,6 +1,6 @@
 # Bengaluru Kannada
 
-A science-based spoken Bengaluru Kannada learning system designed for 15 to 20 minute daily sessions. Built for learners who speak English, Hindi, and conversational Telugu (no Telugu script required), focusing strictly on colloquial Bengaluru street speech (`ಆಡುಮಾತು`) rather than formal literary Kannada.
+A science-based spoken Bengaluru Kannada learning system designed for 5 to 8 minute daily sessions in Side-Quest Mode (scalable to 15 to 20 minutes; configured in `progress.yaml` and `docs/daily_protocol.md`). Built for learners who speak English, Hindi, and conversational Telugu (no Telugu script required), focusing strictly on colloquial Bengaluru street speech (`ಆಡುಮಾತು`) rather than formal literary Kannada.
 
 ## How the system works
 
